@@ -44,7 +44,7 @@
         <aside>
             <ul>
                 <li>Study app</li>
-                <li><a href="{{ url_for('home')}}" id="home-btn">Activity Dashboard</a></li>
+                <li><a href="{{ url_for('home')}}" id="home-btn" class="active">Activity Dashboard</a></li>
                 <li><a href="{{ url_for('log_page') }}" id="log-session-btn">Log Session</a></li>
                 <li><a href="{{ url_for('goals_page') }}" id="goals-page-btn">Study goals</a></li>
             </ul>
@@ -157,6 +157,7 @@
             },
             options: {
                 responsive: true,
+                maintainAspectRatio: false,
                 scales: {
                     y: {
                         beginAtZero: true
@@ -173,12 +174,12 @@
                     label: 'Total Minutes',
                     data: groupDurations,
                     backgroundColor: dynamicColors,
-                    borderColor: '#060e20',
                     borderWidth: 2
                 }]
             },
             options: {
                 responsive: true,
+                maintainAspectRatio: false,
                 plugins: {
                     legend: {
                         position: 'bottom',

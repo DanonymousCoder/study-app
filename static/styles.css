@@ -10,8 +10,8 @@
 }
 
 aside {
-    padding: 2em;
     background-color: #FFFFFF;
+    width: 25%;
 }
 
 li {
@@ -27,6 +27,17 @@ aside ul {
     display: flex;
     flex-direction: column;
     gap: 2em;
+    align-items: center;
+    padding-top: 6em;
+}
+
+aside li .active {
+    border-left: #8B5CF6;
+}
+
+aside li a,
+aside li {
+    font-size: 1.75rem;
 }
 
 main {
@@ -45,4 +56,146 @@ main {
     padding: 2em;
     display: flex;
     justify-content: space-between;
+    align-items: center;
+}
+
+.home-page nav .left {
+    display: flex;
+    align-items: center;
+    gap: 1.5em;
+}
+
+.home-page nav .right {
+    display: flex;
+    align-items: center;
+    gap: 1.5em;
+}
+
+.home-page .dashboard-head {
+    display: flex;
+    justify-content: space-between;
+}
+
+.home-page .dashboard-head .right {
+    display: flex;
+    align-items: center;
+    gap: 2em;
+}
+
+.home-page .dashboard-head .right p {
+    color: #172033;
+    padding: 1em 2em;
+    background-color: #FFFFFF;
+    border: 1px solid #DCE2EA;
+}
+
+.home-page .dashboard-head .right .import-container {
+    display: flex;
+    align-items: center;
+}
+
+.import-btn {
+    padding: 1em;
+}
+
+.study-analysis {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2em;
+}
+
+.total {
+    background-color: #FFFFFF;
+    border: 1px solid #E3E8EF;
+    padding: 2em;
+    display: flex;
+    flex-direction: column;
+    gap: .5em;
+    border-radius: 13px;
+}
+
+.daily-goal {
+    background-color: #FFFFFF;
+    border: 1px solid #E3E8EF;
+    padding: 2em;
+    display: flex;
+    flex-direction: column;
+    gap: .5em;
+    border-radius: 13px;
+}
+
+.weekly-goal {
+    background-color: #FFFFFF;
+    border: 1px solid #E3E8EF;
+    padding: 2em;
+    display: flex;
+    flex-direction: column;
+    gap: .5em;
+    border-radius: 13px;
+}
+
+.charts {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2em;
+}
+
+.activities-chart-container {
+    background-color: #FFFFFF;
+    padding: 2em;
+    width: 50%;
+    border-radius: 13px;
+}
+
+.courses-chart-container {
+    background-color: #FFFFFF;
+    padding: 2em;
+    width: 40%;
+    border-radius: 13px;
+}
+
+.logged-sessions {
+    margin-top: 2em;
+}
+
+.logged-sessions .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5em;
+}
+
+table {
+    background-color: #FFFFFF;
+    border: 1px solid #E3E8EF;
+    width: 100%;
+    border-radius: 14px;
+}
+
+thead {
+    width: 100%;
+}
+
+table td,
+th {
+    text-align: left;
+    vertical-align: middle;
+    padding: 1.5em 3em;
+    border-bottom: 1px solid #E3E8EF;
+}
+
+th {
+    background-color: #F7F8FB;
+    color: #64748B;
+    border: none;
+}
+
+table button {
+    background-color: transparent;
+    border: none;
+}
+
+table .action-items {
+    text-align: center;
 }
