@@ -1,0 +1,29 @@
+{% extends "index.html" %}
+
+{% block content %}
+<section class="study-goals" id="goals-page">
+    <h1>Study goals</h1>
+
+    <div class="progress-card">
+        <h5>Daily Study Goal</h5>
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <form action="/set_goal" method="POST">
+        <div class="goal-section">
+            <label for="goal-duration">Select goal duration type:</label>
+            <select name="goal-duration" id="goal-duration">
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+            </select>
+        </div>
+
+        <div class="goal-number">
+            <label for="goal-number">Goal:</label>
+            <input type="number" min="1" name="goal-number" id="goal-number" placeholder="100(in minutes)" required>
+        </div>
+
+        <button type="submit">Set Goal</button>
+    </form>
+</section>
+{% endblock %}

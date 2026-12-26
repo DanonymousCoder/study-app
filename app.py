@@ -96,8 +96,15 @@ def home():
         chart_dates = [datetime.strptime(date_str, "%Y-%m-%d").strftime("%a") for date_str in  weekly_data.keys()]
         chart_durations = list(weekly_data.values())
         
-        return render_template("index.html", sessions=rows, total_duration=total_duration, dailyWidthValue=fillDailyWidth, weeklyWidthValue=fillWeeklyWidth, chart_dates=chart_dates, chart_durations=chart_durations, current_streak=current_streak, group_titles=group_titles, group_durations=group_durations)
+        return render_template("dashboard.html", sessions=rows, total_duration=total_duration, dailyWidthValue=fillDailyWidth, weeklyWidthValue=fillWeeklyWidth, chart_dates=chart_dates, chart_durations=chart_durations, current_streak=current_streak, group_titles=group_titles, group_durations=group_durations)
 
+@app.route("/log", methods=["GET"])
+def log_page():
+    return render_template("log.html")
+
+@app.route("/goals", methods=["GET"])
+def goals_page():
+    return render_template("goals.html")
 
 @app.route("/add", methods=["POST"])
 def add_session():

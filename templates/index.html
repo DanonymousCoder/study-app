@@ -1,16 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Study App</title>
+    <title>{% block title %} {%endblock%}</title>
 
+
+    <!-- 
+        Link to Inter font
+    -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
 
     <!-- 
         Link to Boxicons icons
     -->
 
-     <!-- Basic Icons -->
+    <!-- Basic Icons -->
     <link href="https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css" rel="stylesheet">
     <!-- Filled Icons -->
     <link href="https://cdn.boxicons.com/3.0.8/fonts/filled/boxicons-filled.min.css" rel="stylesheet">
@@ -27,194 +38,23 @@
 
     <link rel="stylesheet" href="../static/styles.css">
 </head>
+
 <body>
-    <aside>
-        <ul>
-            <li><a href="#" id="home-btn">Activity Dashboard</a></li>
-            <li><a href="#" id="log-session-btn">Log Session</a></li>
-            <li><a href="#" id="goals-page-btn">Study goals</a></li>
-        </ul>
-    </aside>
-    <main>
-
-     {% set successes = get_flashed_messages(category_filter=["success"]) %}
-        {% if successes %}
-        <div class="alert-div" role="alert">
-            <i class="bx bx-x close-btn" style="font-size: 1.5em; font-weight: bold;" data-bs-dismiss="alert" aria-label="Close"></i>
-
-            {% for success in successes %}
-            <p class="alert-text">{{success}}</p>
-            {% endfor %}
-        </div>
-        {% endif %}
-
-        {% set errors = get_flashed_messages(category_filter=["error"]) %}
-        {% if errors %}
-        <div class="alert-div" role="alert">
-            <i class="bx bx-x close-btn" style="font-size: 1.5rem; font-weight: bold;" data-bs-dismiss="alert" aria-label="Close"></i>
-            {% for success in errors %}
-            <p class="alert-text">{{success}}</p>
-            {% endfor %}
-        </div>
-        {% endif %}
-
-        <section class="home-page" id="home">
-            <h1>Welcome to my Study App</h1>
-
-            <a href="/export" class="export-data">
-                <i class="bx bx-download"></i> Export to CSV
-            </a>
-
-            <form action="/import" method="POST" enctype="multipart/form-data" class="import-container">
-                <input type="file" name="csv_file" accept=".csv" required>
-                <button type="submit" class="import-btn">
-                    <i class="bx bx-upload"></i>Import CSV file
-                </button>
-            </form>
-
-            <div class="study-analysis">
-                <p>Total logged hours: <span>{{total_duration}}</span></p>
-
-                <div class="bottom">
-                    <div class="daily-goal">
-                        <h5>Daily Goal</h5>
-                        <div class="progress-bar">
-                            <div class="progress-bar-filler" style="--daily-width-value: {{dailyWidthValue}}"></div>
-                        </div>
-                    </div>
-
-                    <div class="weekly-goal">
-                        <h5> Weekly Goal(last 7days)</h5>
-                        <div class="progress-bar">
-                            <div class="progress-bar-filler" style="--weekly-width-value: {{weeklyWidthValue}}"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="streak-container">
-                <div class="left">
-                    <i class="bx bxs-flame"></i>
-                    <span>{{current_streak}} Day Streak</span>
-                </div>
-                <div class="right">
-                    <div class="visual-streak">
-                        <p class="active">1</p>
-                        <p>2</p>
-                        <p>3</p>
-                    </div>
-                    <div class="text">
-                        <p>Active</p>
-                        <p>% Consistency</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="charts">
-                <div class="chart-container">
-                    <canvas id="myChart" data-dates='{{chart_dates|tojson}}'' data-durations='{{chart_durations|tojson}}'></canvas>
-                </div>
-
-                <div class="courses-chart-container">
-                    <canvas id="coursesChart" data-titles='{{group_titles|tojson|safe}}' data-durations='{{group_durations|tojson|safe}}'></canvas>
-                </div>
-            </div>
-
-            <div class="logged-sessions">
-                <div class="top">
-                    <h3>Logged Sessions</h3>
-                    <p class="filter-btn"><i class="bx bx-menu-filter"></i>History</p>
-
-                    <input type="date" name="date-range" class="date-range" id="date-range" min="2026-05-01" max="2026-10-29">
-                </div>
-                <table class="displayed-sessions">
-                    <thead>
-                        <th>Session Name</th>
-                        <th>Date</th>
-                        <th>Duration</th>
-                        <th>Notes</th>
-                        <th>Action</th>
-                    </thead>
-                    <tbody>
-                        {% for session in sessions %}
-                        <tr>
-                            <td>{{session.title}}</td>
-                            <td>{{session.s_date}}</td>
-                            <td>{{session.duration}}</td>
-                            <td>{{session.notes}}</td>
-                            <td class="action-items">
-                                <form action="/delete/{{session.id}}" method="POST">
-                                    <button type="submit"><i class="bx bx-trash" style="color: #94a3b8; font-size: 1.75em;"> </i></button>
-                                </form>
-                                <form action="/edit/{{session.id}}" method="POST" id="edit-session">
-                                    <button type="button" onClick="handleEdit('{{session.id}}','{{session.title}}', '{{session.duration}}', '{{session.s_date}}', '{{session.time}}', '{{session.notes}}')"><i class="bx bx-edit-alt" style="color:#94a3b8;font-size: 1.75em;"></i></button>
-                                </form>
-                            </td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <section class="log-section" id="log-section">
-            <h1>Log a session</h1>
-            <form action="/add" method="POST" class="log-session" id="log-session">
-                <div class="session-title">
-                    <label for="title">Title: </label>
-                    <input type="text" name="title" id="title" placeholder="Mathematics">
-                </div>
-                <div class="session-duration">
-                    <label for="duration">Duration: </label>
-                    <div class="bottom">
-                        <input type="number" name="duration" id="duration" min="1" placeholder="60">
-                        <p>minutes</p>
-                    </div>
-                </div>
-                <div class="session-date">
-                    <label for="date">Date: </label>
-                    <input type="date" name="date" id="date">
-                </div>
-                <div class="session-time">
-                    <label for="time">Time: </label>
-                    <input type="time" name="time" id="time">
-                </div>
-                <div class="session-notes">
-                    <label for="notes">Session Notes: </label>
-                    <textarea name="notes" id="notes"></textarea>
-                </div>
-                <button type="submit">Log Session</button>
-            </form>
-        </section>
-
-        <section class="study-goals" id="goals-page">
-            <h1>Study goals</h1>
-
-            <div class="progress-card">
-                <h5>Daily Study Goal</h5>
-                <div class="progress-bar" id="progress-bar"></div>
-            </div>
-
-            <form action="/set_goal" method="POST">
-                <div class="goal-section">
-                    <label for="goal-duration">Select goal duration type:</label>
-                    <select name="goal-duration" id="goal-duration">
-                        <option value="daily">Daily</option>
-                        <option value="weekly">Weekly</option>
-                    </select>
-                </div>
-
-                <div class="goal-number">
-                    <label for="goal-number">Goal:</label>
-                    <input type="number" min="1" name="goal-number" id="goal-number" placeholder="100(in minutes)" required>
-                </div>
-
-                <button type="submit">Set Goal</button>
-            </form>
-        </section>
-    </main>
+    <div class="container">
+        <aside>
+            <ul>
+                <li>Study app</li>
+                <li><a href="{{ url_for('home')}}" id="home-btn">Activity Dashboard</a></li>
+                <li><a href="{{ url_for('log_page') }}" id="log-session-btn">Log Session</a></li>
+                <li><a href="{{ url_for('goals_page') }}" id="goals-page-btn">Study goals</a></li>
+            </ul>
+        </aside>
 
 
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
 
     <script>
         const homeBtn = document.getElementById("home-btn")
@@ -257,9 +97,9 @@
             goalsPage.style.display = "none"
         })
 
-        goalsPageBtn.addEventListener("click",  () => {
+        goalsPageBtn.addEventListener("click", () => {
             logSession.style.display = "none"
-            home.style.display ="none"
+            home.style.display = "none"
             goalsPage.style.display = "flex"
         })
 
@@ -269,7 +109,7 @@
             event.stopPropagation()
         })
 
-        document.addEventListener ("click", (event) => {
+        document.addEventListener("click", (event) => {
             if (!document.querySelector(".date-range").contains(event.target)) {
                 document.querySelector(".date-range").style.display = "none"
             }
@@ -351,4 +191,5 @@
         })
     </script>
 </body>
+
 </html>
