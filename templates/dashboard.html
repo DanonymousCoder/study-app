@@ -27,23 +27,47 @@
     {% endif %}
 
     <section class="home-page" id="home">
-        <h1>Welcome to my Study App</h1>
+        <nav>
+            <div class="left">
+                <h1>Study app</h1>
+                <p>/ Dashboard</p>
+            </div>
+            <div class="right">
+                <div class="streak">
+                    <p>3 Day streak</p>
+                </div>
 
-        <a href="/export" class="export-data">
-            <i class="bx bx-download"></i> Export to CSV
-        </a>
+                <div class="user">
+                    <p>John Doe</p>
+                </div>
+            </div>
+        </nav>
 
-        <form action="/import" method="POST" enctype="multipart/form-data" class="import-container">
-            <input type="file" name="csv_file" accept=".csv" required>
-            <button type="submit" class="import-btn">
-                <i class="bx bx-upload"></i>Import CSV file
-            </button>
-        </form>
+        <div class="dashboard-body">
+            <div class="dashboard-head">
+                <div class="left">
+                    <h1>Your focus, in perspective.</h1>
+                    <p>Every session adds up. Here’s how your week is taking shape.</p>
+                </div>
 
-        <div class="study-analysis">
-            <p>Total logged hours: <span>{{total_duration}}</span></p>
+                <div class="right">
+                    <a href="/export" class="export-data">
+                        <i class="bx bx-download"></i> Export to CSV
+                    </a>
 
-            <div class="bottom">
+                    <form action="/import" method="POST" enctype="multipart/form-data" class="import-container">
+                        <input type="file" name="csv_file" accept=".csv" required>
+                        <button type="submit" class="import-btn">
+                            <i class="bx bx-upload"></i>Import CSV file
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="study-analysis">
+                <p>Total logged hours: <span>{{total_duration}}</span></p>
+
+
                 <div class="daily-goal">
                     <h5>Daily Goal</h5>
                     <div class="progress-bar">
@@ -57,77 +81,62 @@
                         <div class="progress-bar-filler" style="--weekly-width-value: {{weeklyWidthValue}}"></div>
                     </div>
                 </div>
-            </div>
-        </div>
 
-        <div class="streak-container">
-            <div class="left">
-                <i class="bx bxs-flame"></i>
-                <span>{{current_streak}} Day Streak</span>
             </div>
-            <div class="right">
-                <div class="visual-streak">
-                    <p class="active">1</p>
-                    <p>2</p>
-                    <p>3</p>
+
+            <div class="charts">
+                <div class="chart-container">
+                    <canvas id="myChart" data-dates='{{chart_dates|tojson}}'' data-durations='
+                        {{chart_durations|tojson}}'></canvas>
                 </div>
-                <div class="text">
-                    <p>Active</p>
-                    <p>% Consistency</p>
+
+                <div class="courses-chart-container">
+                    <canvas id="coursesChart" data-titles='{{group_titles|tojson|safe}}'
+                        data-durations='{{group_durations|tojson|safe}}'></canvas>
                 </div>
             </div>
-        </div>
 
-        <div class="charts">
-            <div class="chart-container">
-                <canvas id="myChart" data-dates='{{chart_dates|tojson}}'' data-durations='
-                    {{chart_durations|tojson}}'></canvas>
+            <div class="logged-sessions">
+                <div class="top">
+                    <h3>Recent Sessions</h3>
+                    <p class="filter-btn"><i class="bx bx-menu-filter"></i>History</p>
+
+                    <input type="date" name="date-range" class="date-range" id="date-range" min="2026-05-01"
+                        max="2026-10-29">
+                </div>
+                <table class="displayed-sessions">
+                    <thead>
+                        <th>Session Title</th>
+                        <th>Date</th>
+                        <th>Duration</th>
+                        <th>Notes</th>
+                        <th>Action</th>
+                    </thead>
+                    <tbody>
+                        {% for session in sessions %}
+                        <tr>
+                            <td>{{session.title}}</td>
+                            <td>{{session.s_date}}</td>
+                            <td>{{session.duration}}</td>
+                            <td>{{session.notes}}</td>
+                            <td class="action-items">
+                                <form action="/delete/{{session.id}}" method="POST">
+                                    <button type="submit"><i class="bx bx-trash"
+                                            style="color: #94a3b8; font-size: 1.75em;">
+                                        </i></button>
+                                </form>
+                                <form action="/edit/{{session.id}}" method="POST" id="edit-session">
+                                    <button type="button"
+                                        onClick="handleEdit('{{session.id}}','{{session.title}}', '{{session.duration}}', '{{session.s_date}}', '{{session.time}}', '{{session.notes}}')"><i
+                                            class="bx bx-edit-alt"
+                                            style="color:#94a3b8;font-size: 1.75em;"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
             </div>
-
-            <div class="courses-chart-container">
-                <canvas id="coursesChart" data-titles='{{group_titles|tojson|safe}}'
-                    data-durations='{{group_durations|tojson|safe}}'></canvas>
-            </div>
-        </div>
-
-        <div class="logged-sessions">
-            <div class="top">
-                <h3>Logged Sessions</h3>
-                <p class="filter-btn"><i class="bx bx-menu-filter"></i>History</p>
-
-                <input type="date" name="date-range" class="date-range" id="date-range" min="2026-05-01"
-                    max="2026-10-29">
-            </div>
-            <table class="displayed-sessions">
-                <thead>
-                    <th>Session Name</th>
-                    <th>Date</th>
-                    <th>Duration</th>
-                    <th>Notes</th>
-                    <th>Action</th>
-                </thead>
-                <tbody>
-                    {% for session in sessions %}
-                    <tr>
-                        <td>{{session.title}}</td>
-                        <td>{{session.s_date}}</td>
-                        <td>{{session.duration}}</td>
-                        <td>{{session.notes}}</td>
-                        <td class="action-items">
-                            <form action="/delete/{{session.id}}" method="POST">
-                                <button type="submit"><i class="bx bx-trash" style="color: #94a3b8; font-size: 1.75em;">
-                                    </i></button>
-                            </form>
-                            <form action="/edit/{{session.id}}" method="POST" id="edit-session">
-                                <button type="button"
-                                    onClick="handleEdit('{{session.id}}','{{session.title}}', '{{session.duration}}', '{{session.s_date}}', '{{session.time}}', '{{session.notes}}')"><i
-                                        class="bx bx-edit-alt" style="color:#94a3b8;font-size: 1.75em;"></i></button>
-                            </form>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
         </div>
     </section>
 </section>

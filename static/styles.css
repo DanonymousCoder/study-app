@@ -8,3 +8,41 @@
 .container {
     display: flex;
 }
+
+aside {
+    padding: 2em;
+    background-color: #FFFFFF;
+}
+
+li {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+aside ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+}
+
+main {
+    background-color: #F7F8FC;
+    width: 100%;
+}
+
+.dashboard-body {
+    padding: 3em;
+}
+
+.home-page nav {
+    background-color: #FFFFFF;
+    width: 100%;
+    border-bottom: 1px solid #E3E8EF;
+    padding: 2em;
+    display: flex;
+    justify-content: space-between;
+}
