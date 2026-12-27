@@ -34,7 +34,7 @@
             </div>
             <div class="right">
                 <div class="streak">
-                    <p>3 Day streak</p>
+                    <p>{{current_streak}} Day streak</p>
                 </div>
 
                 <div class="user">
@@ -70,29 +70,32 @@
             <div class="study-analysis">
                 <div class="total">
                     <p>Total logged hours</p>
-                    <p>10</p>
+                    <p>{{ total_duration }}</p>
                     <p>A little more focused, every day.</p>
                 </div>
 
 
                 <div class="daily-goal">
                     <h5>Daily Goal</h5>
-                    <p>3.0 / 4hrs</p>
-                    <p>75%</p>
+                    <p>{{total_daily_duration}}hr(s) / {{target_daily_hours}}hr(s)</p>
+                    <p>{{dailyWidthValue}}%</p>
                     <div class="progress-bar">
                         <div class="progress-bar-filler" style="--daily-width-value: {{dailyWidthValue}}"></div>
                     </div>
-                    <p>Just 1 more hour to hit your goal</p>
+                    <p>Just {{target_daily_hours - total_daily_duration if (target_daily_hours - total_daily_duration) >
+                        0 else 0}} more hour(s) to hit your goal</p>
                 </div>
 
                 <div class="weekly-goal">
                     <h5> Weekly Goal(last 7days)</h5>
-                    <p>21.5 / 25hrs</p>
-                    <p>86%</p>
+                    <p>{{total_weekly_duration}}hr(s) / {{target_weekly_hours}}hr(s)</p>
+                    <p>{{weeklyWidthValue}}%</p>
                     <div class="progress-bar">
                         <div class="progress-bar-filler" style="--weekly-width-value: {{weeklyWidthValue}}"></div>
                     </div>
-                    <p>3.5 hours to go. You’re right on track.</p>
+                    <p>{{target_weekly_hours - total_weekly_duration if (target_weekly_hours - total_weekly_duration) >
+                        0
+                        else 0}} hour(s) to go. You’re right on track.</p>
                 </div>
 
             </div>
@@ -140,13 +143,9 @@
                                             style="color: #94a3b8; font-size: 1.75em;">
                                         </i></button>
                                 </form>
-                                <a href='{{url_for("edit_session", session_id = session.id)}}'
-                                    action="/edit/{{session.id}}" method="POST" id="edit-session">
-                                    <button type="button"
-                                        onClick="handleEdit('{{session.id}}','{{session.title}}', '{{session.duration}}', '{{session.s_date}}', '{{session.time}}', '{{session.notes}}')"><i
-                                            class="bx bx-edit-alt"
-                                            style="color:#94a3b8;font-size: 1.75em;"></i></button>
-                                    </form>
+                                <a href='{{url_for("edit_session", session_id = session.id)}}' id="edit-session">
+                                    <i class="bx bx-edit-alt" style="color:#94a3b8;font-size: 1.75em;"></i>
+                                </a>
                             </td>
                         </tr>
                         {% endfor %}
@@ -156,5 +155,107 @@
         </div>
     </section>
 </section>
+
+<script>
+    const homeBtn = document.getElementById("home-btn")
+    const logSessionBtn = document.getElementById("log-session-btn")
+    const goalsPageBtn = document.getElementById("goals-page-btn")
+
+    const home = document.getElementById("home")
+    const logSession = document.getElementById("log-section")
+    const goalsPage = document.getElementById("goals-page")
+
+    const closeBtns = document.querySelectorAll(".close-btn")
+
+    const activitiesChart = document.getElementById("activitiesChart")
+    const activitiesChartCtx = activitiesChart.getContext("2d")
+
+    const coursesCanvas = document.getElementById("coursesChart")
+    const coursesCtx = coursesCanvas.getContext("2d")
+
+    const labels = JSON.parse(activitiesChart.dataset.dates)
+    const dataPointsCourses = JSON.parse(coursesCanvas.dataset.durations)
+    const groupTitles = JSON.parse(coursesCanvas.dataset.titles)
+    const groupDurations = JSON.parse(coursesCanvas.dataset.durations)
+
+    const dataPointsActivities = JSON.parse(activitiesChart.dataset.durations)
+
+    function handleEdit(id, title, duration, date, time, notes) {
+        /**
+         * logSession.style.display = "flex"
+        home.style.display = "none"
+        goalsPage.style.display = "none" */
+
+        document.querySelector(".log-section #title").value = title
+        document.querySelector(".log-section #duration").value = duration
+        document.querySelector(".log-section #date").value = date
+        document.querySelector(".log-section #time").value = time
+        document.querySelector(".log-section #notes").value = notes
+
+        document.querySelector(".log-section button").addEventListener("click", () => {
+            document.getElementById("log-session").action = "/edit/" + id
+            document.getElementById("log-session").submit()
+        })
+    }
+
+    const dynamicColors = groupTitles.map((title, index) => {
+        const hue = (index * 360) / groupTitles.length
+        return `hsl(${hue}, 60%, 70%)`
+    })
+
+    new Chart(activitiesChartCtx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Hours per day',
+                data: dataPointsActivities,
+                backgroundColor: [
+                    '#571bc1',
+                    '#571bc1',
+                    '#571bc1',
+                    '#571bc1',
+                    '#571bc1',
+                    '#571bc1',
+                    '#571bc1'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    })
+
+    const coursesCtxChart = new Chart(coursesCtx, {
+        type: 'doughnut',
+        data: {
+            labels: groupTitles,
+            datasets: [{
+                label: 'Total Minutes',
+                data: groupDurations,
+                backgroundColor: dynamicColors,
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        color: '#475569'
+                    }
+                }
+            }
+        }
+    })
+</script>
 
 {% endblock %}

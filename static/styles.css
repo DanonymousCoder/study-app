@@ -11,7 +11,7 @@
 
 aside {
     background-color: #FFFFFF;
-    width: 25%;
+    width: 10%;
 }
 
 li {
@@ -205,4 +205,13 @@ table .action-items {
 
 table .action-items button {
     cursor: pointer;
+}
+
+
+/**
+    Log a session page
+*/
+
+.log-section form textarea {
+    text-align: left;
 }

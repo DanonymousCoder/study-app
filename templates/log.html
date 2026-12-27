@@ -32,7 +32,7 @@
                 {{ study_session.notes if study_session else ' ' }}
             </textarea>
         </div>
-        <button type="submit">Log Session</button>
+        <button type="submit">{{"Save Changes" if study_session else "Log Session" }}</button>
     </form>
 </section>
 

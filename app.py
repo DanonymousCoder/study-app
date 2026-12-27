@@ -36,7 +36,7 @@ def home():
         cursor.execute("SELECT SUM(duration) AS total_duration FROM sessions")
         sum_row = cursor.fetchone()
 
-        total_duration = sum_row["total_duration"] if sum_row["total_duration"] else 0
+        total_duration = round(sum_row["total_duration"] / 60, 1) if sum_row["total_duration"] else 0
 
         today_date = date.today().isoformat()
         cursor.execute("SELECT SUM(duration) AS daily_total_duration FROM sessions WHERE s_date = ?", (today_date,))
@@ -46,9 +46,9 @@ def home():
         cursor.execute("SELECT SUM(duration) AS weekly_total_duration FROM sessions WHERE s_date >= ?", (seven_days_ago,))
         weekly_sum_row = cursor.fetchone()
 
-        total_daily_duration = daily_sum_row["daily_total_duration"] if daily_sum_row["daily_total_duration"] else 0
+        total_daily_duration = round(daily_sum_row["daily_total_duration"] / 60, 1) if daily_sum_row["daily_total_duration"] else 0
 
-        total_weekly_duration = weekly_sum_row["weekly_total_duration"] if weekly_sum_row["weekly_total_duration"] else 0
+        total_weekly_duration = round(weekly_sum_row["weekly_total_duration"]  / 60, 1) if weekly_sum_row["weekly_total_duration"] else 0
 
         # fetch_target_hours_query = "SELECT daily_goal FROM study_goal"
         cursor.execute("SELECT daily_goal FROM study_goal")
@@ -96,7 +96,7 @@ def home():
         chart_dates = [datetime.strptime(date_str, "%Y-%m-%d").strftime("%a") for date_str in  weekly_data.keys()]
         chart_durations = list(weekly_data.values())
         
-        return render_template("dashboard.html", sessions=rows, total_duration=total_duration, dailyWidthValue=fillDailyWidth, weeklyWidthValue=fillWeeklyWidth, chart_dates=chart_dates, chart_durations=chart_durations, current_streak=current_streak, group_titles=group_titles, group_durations=group_durations)
+        return render_template("dashboard.html", sessions=rows, total_duration=total_duration, total_daily_duration=total_daily_duration, total_weekly_duration=total_weekly_duration, target_daily_hours=target_daily_hours, target_weekly_hours=target_weekly_hours, dailyWidthValue=fillDailyWidth, weeklyWidthValue=fillWeeklyWidth, chart_dates=chart_dates, chart_durations=chart_durations, current_streak=current_streak, group_titles=group_titles, group_durations=group_durations)
 
 @app.route("/log", methods=["GET"])
 def log_page():
@@ -173,8 +173,9 @@ def edit_session(session_id):
             connection.row_factory = sqlite3.Row
             cursor = connection.cursor()
             select_query = "SELECT * FROM sessions WHERE id = ?"
-            row = cursor.fetchone()
             cursor.execute(select_query, (session_id,))
+
+            row = cursor.fetchone()
 
         return render_template("log.html", study_session=row)
     

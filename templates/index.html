@@ -43,10 +43,14 @@
     <div class="container">
         <aside>
             <ul>
-                <li>Study app</li>
-                <li><a href="{{ url_for('home')}}" id="home-btn" class="active">Activity Dashboard</a></li>
-                <li><a href="{{ url_for('log_page') }}" id="log-session-btn">Log Session</a></li>
-                <li><a href="{{ url_for('goals_page') }}" id="goals-page-btn">Study goals</a></li>
+                <li><img src="../static/icons/FocusTrakka mark.png" alt=""></li>
+                <li><a href="{{ url_for('home')}}" id="home-btn" class="active"><img
+                            src="../static/icons/Active dashboard.png" alt="Dashboard"></a></li>
+                <li><a href="{{ url_for('log_page') }}" id="log-session-btn"><img
+                            src="../static/icons/Pomodoro timer.png" alt="Pomodoro"></a></li>
+                <li><a href="{{ url_for('goals_page') }}" id="goals-page-btn"><img
+                            src="../static/icons/Course analytics.png" alt="Analytics"></a></li>
+                <li><a href="#"><img src="../static/icons/Data settings.png" alt="Settings"></a></li>
             </ul>
         </aside>
 
@@ -57,32 +61,10 @@
     </div>
 
     <script>
-        const homeBtn = document.getElementById("home-btn")
-        const logSessionBtn = document.getElementById("log-session-btn")
-        const goalsPageBtn = document.getElementById("goals-page-btn")
-
-        const home = document.getElementById("home")
-        const logSession = document.getElementById("log-section")
-        const goalsPage = document.getElementById("goals-page")
-
-        const closeBtns = document.querySelectorAll(".close-btn")
-
-        const activitiesChart = document.getElementById("activitiesChart")
-        const activitiesChartCtx = activitiesChart.getContext("2d")
-
-        const coursesCanvas = document.getElementById("coursesChart")
-        const coursesCtx = coursesCanvas.getContext("2d")
-
-        const labels = JSON.parse(activitiesChart.dataset.dates)
-        const dataPointsCourses = JSON.parse(coursesCanvas.dataset.durations)
-        const groupTitles = JSON.parse(coursesCanvas.dataset.titles)
-        const groupDurations = JSON.parse(coursesCanvas.dataset.durations)
-
-        const dataPointsActivities = JSON.parse(activitiesChart.dataset.durations)
 
         // console.log(labels)
 
-        /** 
+        /**
          * closeBtns.forEach(elem => {
                 elem.addEventListener("click", () => {
                     elem.closest(".alert-div").style.display = "none"
@@ -121,82 +103,7 @@
             })
         */
 
-        function handleEdit(id, title, duration, date, time, notes) {
-            /**
-             * logSession.style.display = "flex"
-            home.style.display = "none"
-            goalsPage.style.display = "none" */
 
-            document.querySelector(".log-section #title").value = title
-            document.querySelector(".log-section #duration").value = duration
-            document.querySelector(".log-section #date").value = date
-            document.querySelector(".log-section #time").value = time
-            document.querySelector(".log-section #notes").value = notes
-
-            document.querySelector(".log-section button").addEventListener("click", () => {
-                document.getElementById("log-session").action = "/edit/" + id
-                document.getElementById("log-session").submit()
-            })
-        }
-
-        const dynamicColors = groupTitles.map((title, index) => {
-            const hue = (index * 360) / groupTitles.length
-            return `hsl(${hue}, 60%, 70%)`
-        })
-
-        new Chart(activitiesChartCtx, {
-            type: 'bar',
-            data: {
-                labels: labels,
-                datasets: [{
-                    label: 'Hours per day',
-                    data: dataPointsActivities,
-                    backgroundColor: [
-                        '#571bc1',
-                        '#571bc1',
-                        '#571bc1',
-                        '#571bc1',
-                        '#571bc1',
-                        '#571bc1',
-                        '#571bc1'
-                    ]
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    y: {
-                        beginAtZero: true
-                    }
-                }
-            }
-        })
-
-        const coursesCtxChart = new Chart(coursesCtx, {
-            type: 'doughnut',
-            data: {
-                labels: groupTitles,
-                datasets: [{
-                    label: 'Total Minutes',
-                    data: groupDurations,
-                    backgroundColor: dynamicColors,
-                    borderWidth: 2
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        position: 'bottom',
-                        labels: {
-                            color: '#475569'
-                        }
-                    }
-                }
-            }
-        })
     </script>
 </body>
 
