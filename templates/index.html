@@ -67,58 +67,65 @@
 
         const closeBtns = document.querySelectorAll(".close-btn")
 
-        const ctx = document.getElementById("myChart")
+        const activitiesChart = document.getElementById("activitiesChart")
+        const activitiesChartCtx = activitiesChart.getContext("2d")
+
         const coursesCanvas = document.getElementById("coursesChart")
         const coursesCtx = coursesCanvas.getContext("2d")
 
-        const labels = JSON.parse(ctx.dataset.dates)
-        const dataPoints = JSON.parse(coursesCanvas.dataset.durations)
+        const labels = JSON.parse(activitiesChart.dataset.dates)
+        const dataPointsCourses = JSON.parse(coursesCanvas.dataset.durations)
         const groupTitles = JSON.parse(coursesCanvas.dataset.titles)
         const groupDurations = JSON.parse(coursesCanvas.dataset.durations)
 
+        const dataPointsActivities = JSON.parse(activitiesChart.dataset.durations)
+
         // console.log(labels)
 
-        closeBtns.forEach(elem => {
-            elem.addEventListener("click", () => {
-                elem.closest(".alert-div").style.display = "none"
+        /** 
+         * closeBtns.forEach(elem => {
+                elem.addEventListener("click", () => {
+                    elem.closest(".alert-div").style.display = "none"
+                })
             })
-        })
 
 
-        homeBtn.addEventListener("click", () => {
-            logSession.style.display = "none"
-            goalsPage.style.display = "none"
-            home.style.display = "flex"
-        })
+            homeBtn.addEventListener("click", () => {
+                logSession.style.display = "none"
+                goalsPage.style.display = "none"
+                home.style.display = "flex"
+            })
 
-        logSessionBtn.addEventListener("click", () => {
-            logSession.style.display = "flex"
-            home.style.display = "none"
-            goalsPage.style.display = "none"
-        })
+            logSessionBtn.addEventListener("click", () => {
+                logSession.style.display = "flex"
+                home.style.display = "none"
+                goalsPage.style.display = "none"
+            })
 
-        goalsPageBtn.addEventListener("click", () => {
-            logSession.style.display = "none"
-            home.style.display = "none"
-            goalsPage.style.display = "flex"
-        })
+            goalsPageBtn.addEventListener("click", () => {
+                logSession.style.display = "none"
+                home.style.display = "none"
+                goalsPage.style.display = "flex"
+            })
 
-        document.querySelector(".filter-btn").addEventListener("click", (event) => {
-            document.querySelector(".date-range").style.display = "block"
+            document.querySelector(".filter-btn").addEventListener("click", (event) => {
+                document.querySelector(".date-range").style.display = "block"
 
-            event.stopPropagation()
-        })
+                event.stopPropagation()
+            })
 
-        document.addEventListener("click", (event) => {
-            if (!document.querySelector(".date-range").contains(event.target)) {
-                document.querySelector(".date-range").style.display = "none"
-            }
-        })
+            document.addEventListener("click", (event) => {
+                if (!document.querySelector(".date-range").contains(event.target)) {
+                    document.querySelector(".date-range").style.display = "none"
+                }
+            })
+        */
 
         function handleEdit(id, title, duration, date, time, notes) {
-            logSession.style.display = "flex"
+            /**
+             * logSession.style.display = "flex"
             home.style.display = "none"
-            goalsPage.style.display = "none"
+            goalsPage.style.display = "none" */
 
             document.querySelector(".log-section #title").value = title
             document.querySelector(".log-section #duration").value = duration
@@ -137,13 +144,13 @@
             return `hsl(${hue}, 60%, 70%)`
         })
 
-        new Chart(ctx, {
+        new Chart(activitiesChartCtx, {
             type: 'bar',
             data: {
                 labels: labels,
                 datasets: [{
                     label: 'Hours per day',
-                    data: dataPoints,
+                    data: dataPointsActivities,
                     backgroundColor: [
                         '#571bc1',
                         '#571bc1',
@@ -184,7 +191,7 @@
                     legend: {
                         position: 'bottom',
                         labels: {
-                            color: '#ffffff'
+                            color: '#475569'
                         }
                     }
                 }

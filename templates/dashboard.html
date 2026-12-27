@@ -99,7 +99,7 @@
 
             <div class="charts">
                 <div class="activities-chart-container">
-                    <canvas id="myChart" data-dates='{{chart_dates|tojson}}'' data-durations='
+                    <canvas id="activitiesChart" data-dates='{{chart_dates|tojson}}' data-durations='
                         {{chart_durations|tojson}}'></canvas>
                 </div>
 
@@ -140,12 +140,13 @@
                                             style="color: #94a3b8; font-size: 1.75em;">
                                         </i></button>
                                 </form>
-                                <form action="/edit/{{session.id}}" method="POST" id="edit-session">
+                                <a href='{{url_for("edit_session", session_id = session.id)}}'
+                                    action="/edit/{{session.id}}" method="POST" id="edit-session">
                                     <button type="button"
                                         onClick="handleEdit('{{session.id}}','{{session.title}}', '{{session.duration}}', '{{session.s_date}}', '{{session.time}}', '{{session.notes}}')"><i
                                             class="bx bx-edit-alt"
                                             style="color:#94a3b8;font-size: 1.75em;"></i></button>
-                                </form>
+                                    </form>
                             </td>
                         </tr>
                         {% endfor %}

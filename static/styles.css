@@ -198,4 +198,11 @@ table button {
 
 table .action-items {
     text-align: center;
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 1.5em;
+}
+
+table .action-items button {
+    cursor: pointer;
 }

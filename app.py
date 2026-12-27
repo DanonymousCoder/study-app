@@ -165,8 +165,19 @@ def set_goal():
         cursor.execute(add_query, (goal_value,))
     return redirect(request.referrer or url_for("home"))
 
-@app.route("/edit/<int:session_id>", methods=["POST"])
+@app.route("/edit/<int:session_id>", methods=["GET", "POST"])
 def edit_session(session_id):
+    if request.method == "GET":
+
+        with sqlite3.connect("focus.db") as connection:
+            connection.row_factory = sqlite3.Row
+            cursor = connection.cursor()
+            select_query = "SELECT * FROM sessions WHERE id = ?"
+            row = cursor.fetchone()
+            cursor.execute(select_query, (session_id,))
+
+        return render_template("log.html", study_session=row)
+    
     session_title = request.form.get("title")
     session_duration = request.form.get("duration")
     session_date = request.form.get("date")
@@ -180,11 +191,11 @@ def edit_session(session_id):
         now = datetime.now()
         session_time = now.strftime("%H:%M")
 
-        with sqlite3.connect("focus.db") as connection:
-            cursor = connection.cursor()
+    with sqlite3.connect("focus.db") as connection:
+        cursor = connection.cursor()
 
-            add_query = "UPDATE  sessions SET title = ?, duration = ?, s_date = ?, notes = ?  WHERE id = ?"
-            cursor.execute(add_query, (session_title, session_duration, session_date, session_notes, session_id))
+        add_query = "UPDATE  sessions SET title = ?, duration = ?, s_date = ?, notes = ?  WHERE id = ?"
+        cursor.execute(add_query, (session_title, session_duration, session_date, session_notes, session_id))
 
     return redirect(url_for("home"))
 
@@ -240,7 +251,7 @@ def calculate_streak(streak_data):
     streak = 0
     yesterday = current_day - timedelta(days=1)
 
-    dates = [datetime.strptime(d, "%Y-%m-%d") for d in streak_data]
+    dates = [datetime.strptime(d, "%Y-%m-%d").date() for d in streak_data]
 
     if not dates:
         return 0
