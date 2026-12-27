@@ -12,6 +12,8 @@
 aside {
     background-color: #FFFFFF;
     width: 10%;
+    display: flex;
+    flex-direction: column;
 }
 
 li {
@@ -21,6 +23,13 @@ li {
 a {
     text-decoration: none;
     color: inherit;
+}
+
+aside .logo {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 2em;
 }
 
 aside ul {
@@ -33,6 +42,9 @@ aside ul {
 
 aside li .active {
     border-left: #8B5CF6;
+    background-color: #EDE9FE;
+    padding: .5em .75em;
+    border-radius: 10px;
 }
 
 aside li a,
@@ -65,15 +77,56 @@ main {
     gap: 1.5em;
 }
 
+.home-page nav .left p {
+    color: #64748B;
+}
+
+.home-page nav .left h1 {
+    font-weight: 600;
+    font-size: 2rem;
+}
+
 .home-page nav .right {
     display: flex;
     align-items: center;
     gap: 1.5em;
 }
 
+.home-page nav .streak {
+    background-color: #FFF4E9;
+    border: 1px solid #FED7AA;
+    padding: .5em 1em;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    gap: .75em;
+}
+
+.home-page nav .streak i {
+    color: #F97316;
+}
+
+.home-page nav .streak p {
+    color: #C2410C;
+}
+
+.home-page nav .user {
+    display: flex;
+    align-items: center;
+}
+
+.home-page nav .user p {
+    color: #172033;
+    font-weight: 500;
+}
+
 .home-page .dashboard-head {
     display: flex;
     justify-content: space-between;
+}
+
+.home-page .dashboard-head h1 {
+    font-weight: 600;
 }
 
 .home-page .dashboard-head .right {

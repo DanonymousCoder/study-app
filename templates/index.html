@@ -28,6 +28,8 @@
     <!-- Brand Icons -->
     <link href="https://cdn.boxicons.com/3.0.8/fonts/brands/boxicons-brands.min.css" rel="stylesheet">
 
+    <link rel="stylesheet" href="https://cdn.boxicons.com/fonts4/4.0.2/basic/regular/400/boxicons.css">
+
 
     <!-- 
         chart.js
@@ -42,10 +44,12 @@
 <body>
     <div class="container">
         <aside>
+            <div class="logo">
+                <img src="../static/icons/FocusTrakka mark.png" alt="study-app logo">
+            </div>
             <ul>
-                <li><img src="../static/icons/FocusTrakka mark.png" alt=""></li>
-                <li><a href="{{ url_for('home')}}" id="home-btn" class="active"><img
-                            src="../static/icons/Active dashboard.png" alt="Dashboard"></a></li>
+                <li><a href="{{ url_for('home')}}" id="home-btn" class="active"><img src="../static/icons/Dashboard.png"
+                            alt="Dashboard"></a></li>
                 <li><a href="{{ url_for('log_page') }}" id="log-session-btn"><img
                             src="../static/icons/Pomodoro timer.png" alt="Pomodoro"></a></li>
                 <li><a href="{{ url_for('goals_page') }}" id="goals-page-btn"><img
