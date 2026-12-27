@@ -84,7 +84,7 @@
                         <h5>Daily Goal</h5>
                     </div>
                     <p><span>{{total_daily_duration}}</span> / {{target_daily_hours}}hr(s)</p>
-                    <p>{{dailyWidthValue}}%</p>
+                    <p class="bar-text">{{dailyWidthValue}}%</p>
                     <div class="progress-bar">
                         <div class="progress-bar-filler" style="--daily-width-value: {{dailyWidthValue}}"></div>
                     </div>
@@ -97,8 +97,8 @@
                         <i class="bx bx-calendar-check"></i>
                         <h5> Weekly Goal(last 7days)</h5>
                     </div>
-                    <p>{{total_weekly_duration}}hr(s) / {{target_weekly_hours}}hr(s)</p>
-                    <p>{{weeklyWidthValue}}%</p>
+                    <p><span>{{total_weekly_duration}}</span> / {{target_weekly_hours}}hr(s)</p>
+                    <p class="bar-text">{{weeklyWidthValue}}%</p>
                     <div class="progress-bar">
                         <div class="progress-bar-filler" style="--weekly-width-value: {{weeklyWidthValue}}"></div>
                     </div>
@@ -220,13 +220,13 @@
                 label: 'Hours per day',
                 data: dataPointsActivities,
                 backgroundColor: [
-                    '#571bc1',
-                    '#571bc1',
-                    '#571bc1',
-                    '#571bc1',
-                    '#571bc1',
-                    '#571bc1',
-                    '#571bc1'
+                    '#8B5CF6',
+                    '#8B5CF6',
+                    '#8B5CF6',
+                    '#8B5CF6',
+                    '#8B5CF6',
+                    '#8B5CF6',
+                    '#06B6D4'
                 ]
             }]
         },
@@ -259,7 +259,7 @@
                 legend: {
                     position: 'bottom',
                     labels: {
-                        color: '#475569'
+                        color: '#06B6D4'
                     }
                 }
             }

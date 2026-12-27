@@ -154,6 +154,7 @@ main {
     border-radius: 8px;
     font-weight: 500;
     color: #172033;
+    cursor: pointer;
 }
 
 .home-page .dashboard-head .right .import-container {
@@ -208,6 +209,22 @@ main {
     gap: 1em;
 }
 
+.study-analysis .total-top h5 {
+    color: #64748B;
+    font-weight: 500;
+}
+
+.study-analysis .total p {
+    color: #64748B;
+    font-size: .875rem;
+}
+
+.study-analysis .total span {
+    font-size: 3rem;
+    font-weight: 600;
+    color: #172033;
+}
+
 .daily-goal {
     background-color: #FFFFFF;
     border: 1px solid #E3E8EF;
@@ -224,6 +241,29 @@ main {
     gap: 1em;
 }
 
+.study-analysis .daily-goal-top i {
+    color: #64748B;
+}
+
+.study-analysis .daily-goal-top h5 {
+    color: #64748B;
+}
+
+.study-analysis .daily-goal p {
+    color: #64748B;
+}
+
+.study-analysis .daily-goal span {
+    color: #172033;
+    font-size: 3rem;
+    font-weight: 600;
+}
+
+.study-analysis .daily-goal .bar-text {
+    color: #7C3AED;
+    text-align: right;
+}
+
 .weekly-goal {
     background-color: #FFFFFF;
     border: 1px solid #E3E8EF;
@@ -232,6 +272,35 @@ main {
     flex-direction: column;
     gap: .5em;
     border-radius: 13px;
+}
+
+.study-analysis .weekly-goal-top {
+    display: flex;
+    gap: 1em;
+    align-items: center;
+}
+
+.study-analysis .weekly-goal-top i {
+    color: #64748B;
+}
+
+.study-analysis .weekly-goal h5 {
+    color: #64748B;
+}
+
+.study-analysis .weekly-goal p {
+    color: #64748B;
+}
+
+.study-analysis .weekly-goal span {
+    color: #172033;
+    font-size: 3rem;
+    font-weight: 600;
+}
+
+.study-analysis .weekly-goal .bar-text {
+    color: #0E7490;
+    text-align: right;
 }
 
 .charts {
