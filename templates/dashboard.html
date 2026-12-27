@@ -55,30 +55,35 @@
                     <input type="date" name="date-range" class="date-range" id="date-range" min="2026-05-01"
                         max="2026-10-29">
 
-
-                    <a href="/export" class="export-data">
-                        <i class="bx bx-download"></i> Export to CSV
-                    </a>
-
-
                     <form action="/import" method="POST" enctype="multipart/form-data" class="import-container">
                         <input type="file" name="csv_file" accept=".csv" required hidden>
                         <label for="csv_file">Import CSV</label>
                     </form>
+
+                    <a href="/export" class="export-data">
+                        <i class="bx bx-arrow-to-bottom"></i>
+                        <p>Export to CSV</p>
+                    </a>
                 </div>
             </div>
 
             <div class="study-analysis">
                 <div class="total">
-                    <p>Total logged hours</p>
-                    <p>{{ total_duration }}</p>
+                    <div class="total-top">
+                        <img src="../static/icons/Study time.png" alt="">
+                        <p>Total study hours</p>
+                    </div>
+                    <p><span>{{ total_duration }}</span> hrs</p>
                     <p>A little more focused, every day.</p>
                 </div>
 
 
                 <div class="daily-goal">
-                    <h5>Daily Goal</h5>
-                    <p>{{total_daily_duration}}hr(s) / {{target_daily_hours}}hr(s)</p>
+                    <div class="daily-goal-top">
+                        <i class="bx bx-bullseye"></i>
+                        <h5>Daily Goal</h5>
+                    </div>
+                    <p><span>{{total_daily_duration}}</span> / {{target_daily_hours}}hr(s)</p>
                     <p>{{dailyWidthValue}}%</p>
                     <div class="progress-bar">
                         <div class="progress-bar-filler" style="--daily-width-value: {{dailyWidthValue}}"></div>
@@ -88,7 +93,10 @@
                 </div>
 
                 <div class="weekly-goal">
-                    <h5> Weekly Goal(last 7days)</h5>
+                    <div class="weekly-goal-top">
+                        <i class="bx bx-calendar-check"></i>
+                        <h5> Weekly Goal(last 7days)</h5>
+                    </div>
                     <p>{{total_weekly_duration}}hr(s) / {{target_weekly_hours}}hr(s)</p>
                     <p>{{weeklyWidthValue}}%</p>
                     <div class="progress-bar">
