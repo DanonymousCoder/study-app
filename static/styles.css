@@ -458,12 +458,12 @@ table .action-items button {
     Login page
 */
 
-.login-page {
+.auth-page {
     display: flex;
     height: 100vh;
 }
 
-.login-page .left {
+.auth-page .left {
     width: 40%;
     height: 100%;
     background-color: #F4F0FF;
@@ -473,60 +473,60 @@ table .action-items button {
     padding: 3em;
 }
 
-.login-page .left .logo {
+.auth-page .left .logo {
     display: flex;
     gap: 1em;
     align-items: center;
 }
 
-.login-page .left .head {
+.auth-page .left .head {
     display: flex;
     flex-direction: column;
     gap: 1em;
     max-width: 70%;
 }
 
-.login-page .left h3 {
+.auth-page .left h3 {
     font-size: 4rem;
     font-weight: 600;
 }
 
-.login-page .left .head p {
+.auth-page .left .head p {
     color: #64748B;
     font-size: 1.29rem;
 }
 
-.login-page .left .illustrations {
+.auth-page .left .illustrations {
     position: relative;
     padding: 0;
     width: 100%;
 }
 
-.login-page .left .illustrations .illustration-1 {
+.auth-page .left .illustrations .illustration-1 {
     width: 100%;
     height: 320px;
     width: 600px;
 }
 
-.login-page .left .illustrations .illustration-2 {
+.auth-page .left .illustrations .illustration-2 {
     position: absolute;
     bottom: -10px;
     right: 55px;
 }
 
-.login-page .left .features {
+.auth-page .left .features {
     display: flex;
     justify-content: between;
 }
 
-.login-page .left .features .left {
+.auth-page .left .features .left {
     background: transparent;
     gap: .75em;
     margin: 0;
     padding: 0;
 }
 
-.login-page .left .features .right {
+.auth-page .left .features .right {
     display: flex;
     flex-direction: column;
     gap: .75em;
@@ -534,83 +534,206 @@ table .action-items button {
     padding: 0;
 }
 
-.login-page .left .features i {
+.auth-page .left .features i {
     color: #7C3AED;
     padding-right: .5em;
 }
 
-.login-page .left .features p {
+.auth-page .left .features p {
     color: #64748B;
     padding-left: 2em;
     font-size: 16px;
 }
 
-.login-page .left .features .bold {
+.auth-page .left .features .bold {
     color: #172033;
     padding-left: 0;
     font-weight: 600;
     font-size: 18px;
 }
 
-.login-page .left .footer-text {
+.auth-page .left .footer-text {
     color: #64748B;
     font-size: 18px;
 }
 
-.login-page .right {
+.auth-page .right {
     width: 60%;
     height: 100%;
-    padding: 2em;
+    padding: 2em 3em;
     display: flex;
     flex-direction: column;
     gap: 3em;
 }
 
-.login-page .right .top-cta {
+.auth-page .right .top-cta {
     text-align: right;
     text-decoration: underline;
 }
 
-.login-page .right form {
+.auth-page .right form {
     display: flex;
     flex-direction: column;
     justify-content: center;
     width: 100%;
     gap: 2em;
-    padding: 4em 8em;
+    padding: 6em 12em;
 }
 
-.login-page .right form .head {
+.auth-page .right form .head {
     display: flex;
     flex-direction: column;
     gap: 1em;
 }
 
-.login-page .right form h1 {
+.auth-page .right form h1 {
     text-align: left;
     color: #172033;
     font-weight: 600;
     font-size: 3rem;
 }
 
-.login-page .right form p {
+.auth-page .right form p {
     text-align: left;
     color: #64748B;
 }
 
-.login-page .right .google {
+.auth-page .right .google {
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1em;
+    gap: 1.5em;
     width: 100%;
 }
 
-.login-page .right .google a {
+.auth-page .right .google a {
     border: 1px solid #DCE2EA;
     color: #172033;
     border-radius: 10px;
     width: 100%;
     padding: 1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .75em;
+}
+
+.auth-page .right .or-continue {
+    display: grid;
+    grid-template-columns: 1fr .75fr 1fr;
+    align-items: center;
+    width: 100%;
+}
+
+.auth-page .or-continue p {
+    display: flex;
+    justify-content: center;
+}
+
+.auth-page .right hr {
+    height: 1px;
+}
+
+.auth-page .right .body {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+.auth-page .right .email,
+.auth-page .right .password,
+.auth-page .right .fname {
+    display: flex;
+    flex-direction: column;
+    gap: .75em;
+}
+
+.auth-page .right .body label {
+    color: #172033;
+    font-size: 1rem;
+}
+
+.auth-page .right .body input {
+    padding: 2em 1.5em;
+    border-radius: 12px;
+    outline: none;
+    border: 1px solid #DCE2EA;
+}
+
+.auth-page .right .action-items-1 {
+    display: flex;
+    justify-content: space-between;
+}
+
+.auth-page .right .action-items-1 .remember {
+    display: flex;
+    gap: .5em;
+}
+
+.auth-page .right .action-items-1 .remember input {
+    border: 1px solid #8B5CF6;
+}
+
+.auth-page .right .action-items-1 .remember label {
+    color: #475569;
+    font-size: .75rem;
+}
+
+.auth-page .right .action-items-1 a {
+    color: #7C3AED;
+    font-size: .75rem;
+}
+
+.auth-page form button[type="submit"] {
+    color: #FFFFFF;
+    background-color: #8B5CF6;
+    padding: 1.5em;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    display: flex;
+    gap: .5em;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-page form button[type="submit"] i {
+    font-size: 1rem;
+}
+
+.auth-page form .dont-have-account {
+    display: flex;
+    justify-content: center;
+    gap: 1em;
+}
+
+.auth-page form .dont-have-account a {
+    color: #7C3AED;
+}
+
+.auth-page form .dont-have-account p {
+    color: #64748B;
+}
+
+
+/**
+    Signup page
+*/
+
+#signup-page .left .head {
+    max-width: 80%;
+    margin-top: 2em;
+}
+
+#signup-page .left .head h3 {
+    font-size: 3.5rem;
+}
+
+#signup-page .footer-text {
+    margin-top: 2em;
+}
+
+#signup-page form {
+    padding: 4em 12em;
 }

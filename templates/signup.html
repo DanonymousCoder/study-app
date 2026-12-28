@@ -6,15 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <link rel="stylesheet" href="../static/styles.css">
+
+    <!-- 
+        Link to boxicon
+    -->
+
+    <link rel="stylesheet" href="https://cdn.boxicons.com/fonts4/4.0.2/basic/regular/400/boxicons.css">
+
     <title>Sign Up | Study app</title>
 </head>
 
 <body>
-    <section>
+    <section class="auth-page" id="signup-page">
         <div class="left">
 
             <div class="logo">
-                <img src="" alt="">
+                <img src="../static/icons/FocusTrakka mark.png" alt="logo">
                 <h1>FocusTrakka</h1>
             </div>
 
@@ -24,49 +31,58 @@
             </div>
 
             <div class="illustrations">
-
+                <img src="../static/icons/Weekly progress preview.png" alt="Weekly progress preview"
+                    class="illustration-1">
+                <img src="../static/icons/Consistency milestone.png" alt="Consistency milestone" class="illustration-2">
             </div>
 
             <div class="features">
                 <div class="left">
-                    <p class="bold">Time, well spent.</p>
+                    <p class="bold"><i class="bx bx-check-circle"></i> Time, well spent.</p>
                     <p>Track every focused session.</p>
                 </div>
                 <div class="right">
-                    <p class="bold">Progress you can see.</p>
+                    <p class="bold"><i class="bx bx-check-circle"></i> Progress you can see.</p>
                     <p>Know what moves you forward.</p>
                 </div>
             </div>
 
-            <p>Less distraction. More understanding.</p>
+            <p class="footer-text">Less distraction. More understanding.</p>
 
         </div>
         <div class="right">
-            <p>Already have an account? <a href="#">Log in</a></p>
+            <p class="top-cta">Already have an account? <a href="#">Log in</a></p>
             <form action="#">
-                <h1>Create your account</h1>
-                <p>Make room for your next breakthrough.</p>
-
-                <a href="#">Continue with Google</a>
-
-                <div class="or-continue">
-                    <p>or continue with email</p>
+                <div class="head">
+                    <h1>Create your account</h1>
+                    <p>Make room for your next breakthrough.</p>
                 </div>
 
-                <div class="fname">
-                    <label for="fullname">Full name</label>
-                    <input type="text" placeholder="Your full name" required>
+                <div class="google">
+                    <a href="#"><img src="../static/icons/Google sign-in icon.png" alt="">Continue with Google</a>
+                    <div class="or-continue">
+                        <hr>
+                        <p>or continue with email</p>
+                        <hr>
+                    </div>
                 </div>
 
-                <div class="email">
-                    <label for="email">Email address</label>
-                    <input type="email" placeholder="you@gmail.com" required>
-                </div>
+                <div class="body">
+                    <div class="fname">
+                        <label for="fullname">Full name</label>
+                        <input type="text" placeholder="Your full name" required>
+                    </div>
 
-                <div class="password">
-                    <label for="password">Password</label>
-                    <input type="password" placeholder="Enter your password" required>
-                    <p>Use at least 8 characters, including a number.</p>
+                    <div class="email">
+                        <label for="email">Email address</label>
+                        <input type="email" placeholder="you@gmail.com" required>
+                    </div>
+
+                    <div class="password">
+                        <label for="password">Password</label>
+                        <input type="password" placeholder="Enter your password" required>
+                        <p>Use at least 8 characters, including a number.</p>
+                    </div>
                 </div>
 
                 <div class="action-items-1">
