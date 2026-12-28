@@ -111,11 +111,34 @@
 
             <div class="charts">
                 <div class="activities-chart-container">
+                    <div class="chart-top">
+                        <div class="left">
+                            <p class="head">Study activity</p>
+                            <p>Your focus time over the last 7 days</p>
+                        </div>
+
+                        <select name="bar-duration" id="bar-duration">
+                            <option value="7">This week</option>
+                        </select>
+                    </div>
+
+                    <div class="duration">
+                        <p><span>{{ total_weekly_duration }}</span> hours</p>
+                    </div>
                     <canvas id="activitiesChart" data-dates='{{chart_dates|tojson}}' data-durations='
                         {{chart_durations|tojson}}'></canvas>
                 </div>
 
                 <div class="courses-chart-container">
+                    <div class="chart-top">
+                        <div class="left">
+                            <p class="head">Where your focus goes</p>
+                            <p>Time by subject · this week</p>
+                        </div>
+                        <div class="right">
+                            <i class="bx bx-dots-horizontal-rounded"></i>
+                        </div>
+                    </div>
                     <canvas id="coursesChart" data-titles='{{group_titles|tojson|safe}}'
                         data-durations='{{group_durations|tojson|safe}}'></canvas>
                 </div>
@@ -153,7 +176,7 @@
                                         </i></button>
                                 </form>
                                 <a href='{{url_for("edit_session", session_id = session.id)}}' id="edit-session">
-                                    <i class="bx bx-edit-alt" style="color:#94a3b8;font-size: 1.75em;"></i>
+                                    <i class="bx bx-edit-1" style="color:#94a3b8;font-size: 1.75em;"></i>
                                 </a>
                             </td>
                         </tr>
@@ -257,7 +280,7 @@
             maintainAspectRatio: false,
             plugins: {
                 legend: {
-                    position: 'bottom',
+                    position: 'right',
                     labels: {
                         color: '#06B6D4'
                     }

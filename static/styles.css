@@ -14,6 +14,8 @@ aside {
     width: 10%;
     display: flex;
     flex-direction: column;
+    position: fixed;
+    height: 100vh;
 }
 
 li {
@@ -55,6 +57,7 @@ aside li {
 main {
     background-color: #F7F8FC;
     width: 100%;
+    margin-left: 10%;
 }
 
 .dashboard-body {
@@ -311,12 +314,54 @@ main {
     gap: 3em;
 }
 
+.charts .chart-top {
+    display: flex;
+    justify-content: space-between;
+}
+
+.charts .chart-top p {
+    color: #64748B;
+    font-size: .67rem;
+}
+
+.charts .chart-top .head {
+    color: #172033;
+    font-weight: 600;
+    font-size: .815rem;
+}
+
+.charts .chart-top .left {
+    display: flex;
+    flex-direction: column;
+    gap: .25em;
+}
+
+.charts .duration p {
+    color: #64748B;
+    font-size: .75em;
+}
+
+.charts .duration span {
+    color: #172033;
+    font-size: 1.89rem;
+}
+
+.charts .chart-top select {
+    padding: .75em 1em;
+}
+
 .activities-chart-container {
     background-color: #FFFFFF;
     padding: 2em;
     width: 100%;
-    height: 100%;
     border-radius: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+.activities-chart-container #activitiesChart {
+    max-height: 350px;
 }
 
 .courses-chart-container {
@@ -324,6 +369,7 @@ main {
     padding: 2em;
     width: 100%;
     height: 100%;
+    max-height: 500px;
     border-radius: 13px;
 }
 
