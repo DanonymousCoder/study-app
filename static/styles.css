@@ -425,6 +425,26 @@ table .action-items button {
     cursor: pointer;
 }
 
+.logged-sessions .filter-btn {
+    display: flex;
+    align-items: center;
+    gap: .5em;
+    cursor: pointer;
+}
+
+.log-a-session {
+    display: flex;
+    width: 100%;
+    justify-content: flex-end;
+}
+
+.log-a-session a {
+    background-color: #8B5CF6;
+    color: #FFFFFF;
+    padding: 1em 2em;
+    border-radius: 8px;
+}
+
 
 /**
     Log a session page
@@ -432,4 +452,51 @@ table .action-items button {
 
 .log-section form textarea {
     text-align: left;
+}
+
+/**
+    Login page
+*/
+
+.login-page {
+    display: flex;
+    height: 100vh;
+}
+
+.login-page .left {
+    width: 50%;
+    height: 100%;
+    background-color: #F4F0FF;
+    display: flex;
+    flex-direction: column;
+    gap: 5em;
+    padding: 3em;
+}
+
+.login-page .left .logo {
+    display: flex;
+    gap: 1em;
+    align-items: center;
+}
+
+.login-page .left .head {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    max-width: 70%;
+}
+
+.login-page .left h3 {
+    font-size: 4.29rem;
+    font-weight: 600;
+}
+
+.login-page .left .head p {
+    color: #64748B;
+    font-size: 1.59rem;
+}
+
+.login-page .right {
+    width: 50%;
+    height: 100%;
 }

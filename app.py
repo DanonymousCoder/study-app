@@ -98,6 +98,15 @@ def home():
         
         return render_template("dashboard.html", sessions=rows, total_duration=total_duration, total_daily_duration=total_daily_duration, total_weekly_duration=total_weekly_duration, target_daily_hours=target_daily_hours, target_weekly_hours=target_weekly_hours, dailyWidthValue=fillDailyWidth, weeklyWidthValue=fillWeeklyWidth, chart_dates=chart_dates, chart_durations=chart_durations, current_streak=current_streak, group_titles=group_titles, group_durations=group_durations)
 
+
+@app.route("/login", methods=["GET"])
+def login_page():
+    return render_template("login.html")
+
+@app.route("/signup", methods=["GET"])
+def signup_page():
+    return render_template("signup.html")
+
 @app.route("/log", methods=["GET"])
 def log_page():
     return render_template("log.html")

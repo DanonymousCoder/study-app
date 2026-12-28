@@ -48,13 +48,17 @@
                 <img src="../static/icons/FocusTrakka mark.png" alt="study-app logo">
             </div>
             <ul>
-                <li><a href="{{ url_for('home')}}" id="home-btn" class="active"><img src="../static/icons/Dashboard.png"
-                            alt="Dashboard"></a></li>
-                <li><a href="{{ url_for('log_page') }}" id="log-session-btn"><img
+                <li><a href="{{ url_for('home')}}" id="home-btn"
+                        class="{{'active' if request.endpoint == 'home' else ' '}}"><img
+                            src="../static/icons/Dashboard.png" alt="Dashboard"></a></li>
+                <li><a href="{{ url_for('log_page') }}" id="log-session-btn"
+                        class="{{'active' if request.endpoint == 'log_page' else ' '}}"><img
                             src="../static/icons/Pomodoro timer.png" alt="Pomodoro"></a></li>
-                <li><a href="{{ url_for('goals_page') }}" id="goals-page-btn"><img
+                <li><a href="{{ url_for('goals_page') }}" id="goals-page-btn"
+                        class="{{'active' if request.endpoint == 'goals_page' else ' '}}"><img
                             src="../static/icons/Course analytics.png" alt="Analytics"></a></li>
-                <li><a href="#"><img src="../static/icons/Data settings.png" alt="Settings"></a></li>
+                <li><a href="#"><img src="../static/icons/Data settings.png" alt="Settings"
+                            class="{{'active' if request.endpoint == 'settings_page' else ' '}}"></a></li>
             </ul>
         </aside>
 
