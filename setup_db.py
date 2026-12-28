@@ -9,7 +9,8 @@ with sqlite3.connect("focus.db") as connection:
             title TEXT NOT NULL,
             s_date DATE NOT NULL, 
             duration INTEGER NOT NULL,
-            notes TEXT NOT NULL
+            notes TEXT NOT NULL,
+            user_id INTEGER NOT NULL
             )
     """)
 
@@ -17,7 +18,17 @@ with sqlite3.connect("focus.db") as connection:
         CREATE TABLE IF NOT EXISTS study_goal (
             id INTEGER PRIMARY KEY,
             daily_goal INTEGER,
-            weekly_goal INTEGER
+            weekly_goal INTEGER,
+            user_id INTEGER NOT NULL
+        )
+""")
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            full_name TEXT NOT NULL,
+            email TEXT UNIQUE NOT NULL,
+            password_hash TEXT NOT NULL
         )
 """)
 

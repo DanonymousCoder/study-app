@@ -51,8 +51,8 @@
 
         </div>
         <div class="right">
-            <p class="top-cta">Already have an account? <a href="#">Log in</a></p>
-            <form action="#">
+            <p class="top-cta">Already have an account? <a href="{{url_for('login_page')}}">Log in</a></p>
+            <form action="{{url_for('signup_page')}}" method="POST">
                 <div class="head">
                     <h1>Create your account</h1>
                     <p>Make room for your next breakthrough.</p>
@@ -69,25 +69,25 @@
 
                 <div class="body">
                     <div class="fname">
-                        <label for="fullname">Full name</label>
-                        <input type="text" placeholder="Your full name" required>
+                        <label for="full_name">Full name</label>
+                        <input type="text" name="full_name" placeholder="Your full name" required>
                     </div>
 
                     <div class="email">
                         <label for="email">Email address</label>
-                        <input type="email" placeholder="you@gmail.com" required>
+                        <input type="email" name="email" placeholder="you@gmail.com" required>
                     </div>
 
                     <div class="password">
                         <label for="password">Password</label>
-                        <input type="password" placeholder="Enter your password" required>
+                        <input type="password" name="password" placeholder="Enter your password" required>
                         <p>Use at least 8 characters, including a number.</p>
                     </div>
                 </div>
 
                 <div class="action-items-1">
                     <div class="remember">
-                        <input type="checkbox">
+                        <input type="checkbox" name="remember">
                         <label for="remember">I agree to the <a href="#">Terms</a> and <a href="#">Privacy
                                 Policy</a>.</label>
                     </div>
@@ -98,7 +98,7 @@
                 <div class="dont-have-account">
                     <p>Already have an account?</p>
 
-                    <a href="#">Log in</a>
+                    <a href="{{url_for('login_page')}}">Log in</a>
                 </div>
             </form>
         </div>

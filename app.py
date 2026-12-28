@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for, flash, Response, jsonify
+from flask import Flask, render_template, request, redirect, url_for, flash, Response, jsonify, session
 import sqlite3
 import os
 import csv
@@ -6,6 +6,7 @@ import io
 from dotenv import load_dotenv
 from datetime import date, datetime, timedelta
 from werkzeug.utils import secure_filename
+from werkzeug.security import generate_password_hash, check_password_hash
 
 load_dotenv()
 
@@ -73,6 +74,7 @@ def home():
         group_titles = [row[0] for row in grouped_by_title_data]
         group_durations = [row[1] for row in grouped_by_title_data]
 
+
         # calculated hours / inputted hours
         # c/i * 100
         
@@ -103,8 +105,33 @@ def home():
 def login_page():
     return render_template("login.html")
 
-@app.route("/signup", methods=["GET"])
+@app.route("/signup", methods=["GET", "POST"])
 def signup_page():
+    if request.method == "POST":
+        email = request.form.get("email", "").strip().lower()
+        full_name = request.form.get("full_name")
+        password = generate_password_hash(request.form.get("password"))
+
+        with sqlite3.connect("focus.db") as connection:
+            cursor = connection.cursor()
+
+            add_query = "INSERT INTO users (email, full_name, password_hash) VALUES (?, ?, ?)"
+
+            try:
+                cursor.execute(add_query, (email, full_name, password))
+                connection.commit()
+            except sqlite3.IntegrityError:
+                flash("An account with that email already exists", "error")
+
+
+            new_user_id = cursor.lastrowid
+            cursor.execute("INSERT INTO study_goal (daily_goal, weekly_goal, user_id) VALUES (?, ?, ?)", (new_user_id, 4, 25))
+
+        session["user_id"] = new_user_id
+        session["user_name"] = full_name
+
+        return redirect(url_for('home'))
+
     return render_template("signup.html")
 
 @app.route("/log", methods=["GET"])

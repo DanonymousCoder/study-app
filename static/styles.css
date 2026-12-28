@@ -568,7 +568,11 @@ table .action-items button {
 
 .auth-page .right .top-cta {
     text-align: right;
-    text-decoration: underline;
+}
+
+.auth-page .right .top-cta a {
+    color: #7C3AED;
+    font-weight: 600;
 }
 
 .auth-page .right form {
