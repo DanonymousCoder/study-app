@@ -464,12 +464,12 @@ table .action-items button {
 }
 
 .login-page .left {
-    width: 50%;
+    width: 40%;
     height: 100%;
     background-color: #F4F0FF;
     display: flex;
     flex-direction: column;
-    gap: 5em;
+    gap: 4em;
     padding: 3em;
 }
 
@@ -487,16 +487,130 @@ table .action-items button {
 }
 
 .login-page .left h3 {
-    font-size: 4.29rem;
+    font-size: 4rem;
     font-weight: 600;
 }
 
 .login-page .left .head p {
     color: #64748B;
-    font-size: 1.59rem;
+    font-size: 1.29rem;
+}
+
+.login-page .left .illustrations {
+    position: relative;
+    padding: 0;
+    width: 100%;
+}
+
+.login-page .left .illustrations .illustration-1 {
+    width: 100%;
+    height: 320px;
+    width: 600px;
+}
+
+.login-page .left .illustrations .illustration-2 {
+    position: absolute;
+    bottom: -10px;
+    right: 55px;
+}
+
+.login-page .left .features {
+    display: flex;
+    justify-content: between;
+}
+
+.login-page .left .features .left {
+    background: transparent;
+    gap: .75em;
+    margin: 0;
+    padding: 0;
+}
+
+.login-page .left .features .right {
+    display: flex;
+    flex-direction: column;
+    gap: .75em;
+    margin: 0;
+    padding: 0;
+}
+
+.login-page .left .features i {
+    color: #7C3AED;
+    padding-right: .5em;
+}
+
+.login-page .left .features p {
+    color: #64748B;
+    padding-left: 2em;
+    font-size: 16px;
+}
+
+.login-page .left .features .bold {
+    color: #172033;
+    padding-left: 0;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.login-page .left .footer-text {
+    color: #64748B;
+    font-size: 18px;
 }
 
 .login-page .right {
-    width: 50%;
+    width: 60%;
     height: 100%;
+    padding: 2em;
+    display: flex;
+    flex-direction: column;
+    gap: 3em;
+}
+
+.login-page .right .top-cta {
+    text-align: right;
+    text-decoration: underline;
+}
+
+.login-page .right form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    gap: 2em;
+    padding: 4em 8em;
+}
+
+.login-page .right form .head {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+.login-page .right form h1 {
+    text-align: left;
+    color: #172033;
+    font-weight: 600;
+    font-size: 3rem;
+}
+
+.login-page .right form p {
+    text-align: left;
+    color: #64748B;
+}
+
+.login-page .right .google {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1em;
+    width: 100%;
+}
+
+.login-page .right .google a {
+    border: 1px solid #DCE2EA;
+    color: #172033;
+    border-radius: 10px;
+    width: 100%;
+    padding: 1em;
 }
