@@ -59,8 +59,7 @@
                 </div>
 
                 <div class="right">
-                    <input type="date" name="date-range" class="date-range" id="date-range" min="2026-05-01"
-                        max="2026-10-29">
+                    <input type="date" name="date-range" class="date-range" id="date-range">
 
                     <form action="/import" method="POST" enctype="multipart/form-data" class="import-container">
                         <input type="file" name="csv_file" accept=".csv" required hidden>
@@ -225,11 +224,11 @@
 
     const dataPointsActivities = JSON.parse(activitiesChart.dataset.durations)
 
-    function handleEdit(id, title, duration, date, time, notes) {
-        /**
-         * logSession.style.display = "flex"
+    /**
+     * function handleEdit(id, title, duration, date, time, notes) {
+        logSession.style.display = "flex"
         home.style.display = "none"
-        goalsPage.style.display = "none" */
+        goalsPage.style.display = "none" 
 
         document.querySelector(".log-section #title").value = title
         document.querySelector(".log-section #duration").value = duration
@@ -242,6 +241,7 @@
             document.getElementById("log-session").submit()
         })
     }
+    * */
 
     const dynamicColors = groupTitles.map((title, index) => {
         const hue = (index * 360) / groupTitles.length

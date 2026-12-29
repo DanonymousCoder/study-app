@@ -70,6 +70,8 @@ def home():
         cursor.execute("SELECT daily_goal, weekly_goal FROM study_goal WHERE user_id = ?", (user_id,))
         goal_row = cursor.fetchone()
 
+        if not goal_row:
+            goal_row = [4, 25]
 
         cursor.execute("SELECT DISTINCT s_date FROM sessions WHERE user_id = ? ORDER BY s_date DESC", (user_id,))
         streak_data = [row[0] for row in cursor.fetchall()]
@@ -178,6 +180,11 @@ def log_page():
 @login_required
 def goals_page():
     return render_template("goals.html")
+
+@app.route("/pomodoro", methods=["GET"])
+@login_required
+def pomodoro_page():
+    return render_template("pomodoro.html")
 
 @app.route("/add", methods=["POST"])
 @login_required

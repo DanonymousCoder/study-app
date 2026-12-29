@@ -1,0 +1,100 @@
+{% extends "index.html" %}
+
+{% block content %}
+<section class="pomodoro-page">
+    <nav>
+        <div class="left">
+            <h1>Study app</h1>
+            <p>/ Pomodoro Timer</p>
+        </div>
+        <div class="right">
+            <div class="streak">
+                <i class="bx bx-fire-1"></i>
+                <p>{{current_streak}} Day streak</p>
+            </div>
+
+            <div class="user">
+                <p>{{ session.get('user_name')}}</p>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pomodoro-body">
+        <div class="pomodoro-head">
+            <h3>Pomodoro timer</h3>
+            <p>Work in focused blocks and give yourself time to reset.</p>
+        </div>
+
+        <div class="pom-body">
+            <div class="left">
+                <p class="head">Focus timer</p>
+                <p class="sub">Choose a mode, then start when you’re ready.</p>
+
+                <div class="pomodoro">
+                    <ul class="type">
+                        <li>Focus</li>
+                        <li>Short break</li>
+                        <li>Long break</li>
+                    </ul>
+
+                    <div class="pomodoro-timer">
+                        <p class="title">FOCUS SESSION</p>
+                        <p class="time">25:00</p>
+                        <p>Ready to start</p>
+                    </div>
+
+                    <div class="action-btns">
+                        <a href="#">Start focus</a>
+                        <a href="#">Reset</a>
+                    </div>
+                </div>
+            </div>
+            <div class="right">
+                <p class="head">Session setup</p>
+                <p class="sub">Give this focus block a course and a title.</p>
+
+                <form action="#">
+                    <div class="course">
+                        <label for="course">Course tag</label>
+                        <input type="text" placeholder="Computer Systems">
+                    </div>
+
+                    <div class="session-title">
+                        <label for="session-title">Session title</label>
+                        <input type="text" placeholder="Cache mapping review">
+                    </div>
+                </form>
+
+                <hr>
+
+                <p class="head">Timer lengths</p>
+                <p class="sub">Switch modes to take a break.</p>
+
+                <div class="session">
+                    <p>Focus</p>
+                    <p>25 min</p>
+                </div>
+                <div class="session">
+                    <p>Short break</p>
+                    <p>5 min</p>
+                </div>
+                <div class="session">
+                    <p>Long break</p>
+                    <p>15 min</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="pomodoro-bottom">
+            <div class="left">
+                <p class="head">One block at a time</p>
+                <p class="sub">Work on one task, pause for a short break, then repeat.</p>
+            </div>
+            <div class="right">
+                <p>Focus → Break → Repeat</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
