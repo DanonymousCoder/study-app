@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 from datetime import date, datetime, timedelta
 from werkzeug.utils import secure_filename
 from werkzeug.security import generate_password_hash, check_password_hash
+from functools import wraps
 
 load_dotenv()
 
@@ -17,8 +18,22 @@ app.secret_key = os.environ.get('MY_SECRET_KEY')
 fillDailyWidth = 0
 fillWeeklyWidth = 0
 
+def login_required(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        if "user_id" not in session:
+            return redirect(url_for("login_page"))
+        
+        result = func(*args, **kwargs)
+
+        return result
+    return wrapper
+
 @app.route("/")
+@login_required
 def home():
+
+    user_id = session["user_id"]
 
     weekly_data = {}
 
@@ -30,21 +45,21 @@ def home():
         connection.row_factory = sqlite3.Row
         cursor = connection.cursor()
 
-        cursor.execute("SELECT * FROM sessions ORDER BY s_date DESC LIMIT 10 OFFSET 0")
+        cursor.execute("SELECT * FROM sessions WHERE user_id = ? ORDER BY s_date DESC LIMIT 10 OFFSET 0", (user_id,))
 
         rows = cursor.fetchall()
 
-        cursor.execute("SELECT SUM(duration) AS total_duration FROM sessions")
+        cursor.execute("SELECT SUM(duration) AS total_duration FROM sessions WHERE user_id = ?", (user_id,))
         sum_row = cursor.fetchone()
 
         total_duration = round(sum_row["total_duration"] / 60, 1) if sum_row["total_duration"] else 0
 
         today_date = date.today().isoformat()
-        cursor.execute("SELECT SUM(duration) AS daily_total_duration FROM sessions WHERE s_date = ?", (today_date,))
+        cursor.execute("SELECT SUM(duration) AS daily_total_duration FROM sessions WHERE s_date = ? AND user_id = ?", (today_date, user_id))
         daily_sum_row= cursor.fetchone()
 
         seven_days_ago = (date.today() - timedelta(days=7)).strftime("%Y-%m-%d")
-        cursor.execute("SELECT SUM(duration) AS weekly_total_duration FROM sessions WHERE s_date >= ?", (seven_days_ago,))
+        cursor.execute("SELECT SUM(duration) AS weekly_total_duration FROM sessions WHERE s_date >= ? AND user_id = ?", (seven_days_ago, user_id))
         weekly_sum_row = cursor.fetchone()
 
         total_daily_duration = round(daily_sum_row["daily_total_duration"] / 60, 1) if daily_sum_row["daily_total_duration"] else 0
@@ -52,23 +67,20 @@ def home():
         total_weekly_duration = round(weekly_sum_row["weekly_total_duration"]  / 60, 1) if weekly_sum_row["weekly_total_duration"] else 0
 
         # fetch_target_hours_query = "SELECT daily_goal FROM study_goal"
-        cursor.execute("SELECT daily_goal FROM study_goal")
-        target_daily_hours = cursor.fetchone()[0]
-
-        cursor.execute("SELECT weekly_goal FROM study_goal")
-        target_weekly_hours = cursor.fetchone()[0]
+        cursor.execute("SELECT daily_goal, weekly_goal FROM study_goal WHERE user_id = ?", (user_id,))
+        goal_row = cursor.fetchone()
 
 
-        cursor.execute("SELECT DISTINCT s_date FROM sessions ORDER BY s_date DESC")
+        cursor.execute("SELECT DISTINCT s_date FROM sessions WHERE user_id = ? ORDER BY s_date DESC", (user_id,))
         streak_data = [row[0] for row in cursor.fetchall()]
 
         current_streak = calculate_streak(streak_data)
 
-        cursor.execute("SELECT s_date, SUM(duration) AS total_day_duration FROM sessions WHERE s_date >= ? GROUP BY s_date ORDER BY s_date ASC", (seven_days_ago,))
+        cursor.execute("SELECT s_date, SUM(duration) AS total_day_duration FROM sessions WHERE s_date >= ? AND user_id = ? GROUP BY s_date ORDER BY s_date ASC", (seven_days_ago, user_id))
         raw_chart_data = cursor.fetchall()
 
 
-        cursor.execute("SELECT title, SUM(duration) FROM sessions GROUP BY title ORDER BY SUM(duration) DESC")
+        cursor.execute("SELECT title, SUM(duration) FROM sessions WHERE user_id = ? GROUP BY title ORDER BY SUM(duration) DESC", (user_id,))
         grouped_by_title_data = cursor.fetchall()
 
         group_titles = [row[0] for row in grouped_by_title_data]
@@ -78,13 +90,13 @@ def home():
         # calculated hours / inputted hours
         # c/i * 100
         
-        if target_daily_hours and total_daily_duration:
-            fillDailyWidth = (total_daily_duration / target_daily_hours) * 100
+        if goal_row[0] and total_daily_duration:
+            fillDailyWidth = (total_daily_duration / goal_row[0]) * 100
         else:
             fillDailyWidth = 0
 
-        if target_weekly_hours and total_weekly_duration:
-            fillWeeklyWidth = (total_weekly_duration / target_weekly_hours) * 100
+        if goal_row[1] and total_weekly_duration:
+            fillWeeklyWidth = (total_weekly_duration / goal_row[1]) * 100
         else:
             fillWeeklyWidth = 0
 
@@ -98,7 +110,7 @@ def home():
         chart_dates = [datetime.strptime(date_str, "%Y-%m-%d").strftime("%a") for date_str in  weekly_data.keys()]
         chart_durations = list(weekly_data.values())
         
-        return render_template("dashboard.html", sessions=rows, total_duration=total_duration, total_daily_duration=total_daily_duration, total_weekly_duration=total_weekly_duration, target_daily_hours=target_daily_hours, target_weekly_hours=target_weekly_hours, dailyWidthValue=fillDailyWidth, weeklyWidthValue=fillWeeklyWidth, chart_dates=chart_dates, chart_durations=chart_durations, current_streak=current_streak, group_titles=group_titles, group_durations=group_durations)
+        return render_template("dashboard.html", sessions=rows, total_duration=total_duration, total_daily_duration=total_daily_duration, total_weekly_duration=total_weekly_duration, target_daily_hours=goal_row[0], target_weekly_hours=goal_row[1], dailyWidthValue=fillDailyWidth, weeklyWidthValue=fillWeeklyWidth, chart_dates=chart_dates, chart_durations=chart_durations, current_streak=current_streak, group_titles=group_titles, group_durations=group_durations)
 
 
 @app.route("/login", methods=["GET", "POST"])
@@ -154,17 +166,21 @@ def signup_page():
 
 @app.route('/logout', methods=["GET"])
 def logout():
+    session.clear()
     return redirect(url_for("login_page"))
 
 @app.route("/log", methods=["GET"])
+@login_required
 def log_page():
     return render_template("log.html")
 
 @app.route("/goals", methods=["GET"])
+@login_required
 def goals_page():
     return render_template("goals.html")
 
 @app.route("/add", methods=["POST"])
+@login_required
 def add_session():
     session_title = request.form.get("title")
     session_duration = request.form.get("duration")
@@ -195,43 +211,51 @@ def add_session():
 
 
 @app.route('/delete/<int:session_id>', methods=['POST'])
+@login_required
 def delete_session(session_id):
+    user_id = session["user_id"]
+
     with sqlite3.connect("focus.db") as connection:
         cursor = connection.cursor()
 
-        delete_query = "DELETE FROM sessions WHERE id = ?"
+        delete_query = "DELETE FROM sessions WHERE id = ? AND user_id = ?"
 
-        cursor.execute(delete_query, (session_id,))
+        cursor.execute(delete_query, (session_id, user_id))
         connection.commit()
 
     flash("Session deleted sucessfully", "error")
     return redirect(url_for('home'))
 
 @app.route('/set_goal', methods=['POST'])
+@login_required
 def set_goal():
     type_of_goal = request.form.get("goal-duration")
     goal_value = request.form.get("goal-number")
+    user_id = session["user_id"]
 
     with sqlite3.connect("focus.db") as connection:
         cursor = connection.cursor()
 
         if type_of_goal == "daily":
-            add_query = "UPDATE study_goal SET daily_goal = ? WHERE id = 1"
+            add_query = "UPDATE study_goal SET daily_goal = ? WHERE user_id = ?"
         else:
-            add_query = "UPDATE study_goal SET weekly_goal = ? WHERE id = 1"
+            add_query = "UPDATE study_goal SET weekly_goal = ? WHERE user_id  = ?"
 
-        cursor.execute(add_query, (goal_value,))
+        cursor.execute(add_query, (goal_value, user_id))
     return redirect(request.referrer or url_for("home"))
 
 @app.route("/edit/<int:session_id>", methods=["GET", "POST"])
+@login_required
 def edit_session(session_id):
+    user_id = session["user_id"]
+
     if request.method == "GET":
 
         with sqlite3.connect("focus.db") as connection:
             connection.row_factory = sqlite3.Row
             cursor = connection.cursor()
-            select_query = "SELECT * FROM sessions WHERE id = ?"
-            cursor.execute(select_query, (session_id,))
+            select_query = "SELECT * FROM sessions WHERE id = ? AND user_id = ?"
+            cursor.execute(select_query, (session_id, user_id))
 
             row = cursor.fetchone()
 
@@ -253,17 +277,20 @@ def edit_session(session_id):
     with sqlite3.connect("focus.db") as connection:
         cursor = connection.cursor()
 
-        add_query = "UPDATE  sessions SET title = ?, duration = ?, s_date = ?, notes = ?  WHERE id = ?"
-        cursor.execute(add_query, (session_title, session_duration, session_date, session_notes, session_id))
+        add_query = "UPDATE  sessions SET title = ?, duration = ?, s_date = ?, notes = ?  WHERE id = ? AND user_id = ?"
+        cursor.execute(add_query, (session_title, session_duration, session_date, session_notes, session_id, user_id))
 
     return redirect(url_for("home"))
 
 @app.route('/export')
+@login_required
 def export_data():
+    user_id = session["user_id"]
+
     with sqlite3.connect("focus.db") as connection:
         cursor = connection.cursor()
 
-        cursor.execute("SELECT title, duration, s_date, duration, notes FROM sessions ORDER BY s_date DESC")
+        cursor.execute("SELECT title, duration, s_date, ' ' AS s_time, notes FROM sessions WHERE user_id = ? ORDER BY s_date DESC", (user_id,))
         sessions = cursor.fetchall()
 
         result = io.StringIO()
@@ -279,6 +306,7 @@ def export_data():
         return response
 
 @app.route("/import", methods=['POST'])
+@login_required
 def import_data():
     file = request.files.get("csv_file")
 
@@ -297,10 +325,10 @@ def import_data():
             if len(row) == 5:
                 title, duration, s_date, s_time, notes = row
 
-                cursor.execute("SELECT id FROM sessions WHERE title = ? AND s_date = ?", (title, s_date))
+                cursor.execute("SELECT id FROM sessions WHERE title = ? AND s_date = ? AND user_id", (title, s_date, session["user_id"]))
 
                 if not cursor.fetchone():
-                    cursor.execute("INSERT INTO sessions (title, s_date, duration, notes) VALUES (?, ?, ?, ?)", (title, s_date, duration, notes))
+                    cursor.execute("INSERT INTO sessions (title, s_date, duration, notes, user_id) VALUES (?, ?, ?, ?)", (title, s_date, duration, notes, session["user_id"]))
 
     return redirect(url_for('home'))
 
