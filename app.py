@@ -103,6 +103,25 @@ def home():
 
 @app.route("/login", methods=["GET", "POST"])
 def login_page():
+    if request.method == "POST":
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password")
+
+        with sqlite3.connect("focus.db") as connection:
+            connection.row_factory = sqlite3.Row
+            cursor = connection.cursor()
+
+            cursor.execute("SELECT * FROM users WHERE email = ?", (email,))
+            row = cursor.fetchone()
+
+            if row and check_password_hash(row["password_hash"], password):
+                session["user_id"] = row["id"]
+                session["user_name"] = row["full_name"]
+                return redirect(url_for("home"))
+
+            flash("The email or password is incorrect.", "error")
+
+            return redirect(url_for("login_page"))
     return render_template("login.html")
 
 @app.route("/signup", methods=["GET", "POST"])
@@ -133,6 +152,10 @@ def signup_page():
 
     return render_template("signup.html")
 
+@app.route('/logout', methods=["GET"])
+def logout():
+    return redirect(url_for("login_page"))
+
 @app.route("/log", methods=["GET"])
 def log_page():
     return render_template("log.html")
@@ -161,9 +184,9 @@ def add_session():
     with sqlite3.connect("focus.db") as connection:
         cursor = connection.cursor()
 
-        add_query = "INSERT INTO sessions (title, s_date, duration, notes) VALUES (?, ?, ?, ?)"
+        add_query = "INSERT INTO sessions (title, s_date, duration, notes, user_id) VALUES (?, ?, ?, ?, ?)"
         
-        cursor.execute(add_query, (session_title, session_date, session_duration, session_notes))
+        cursor.execute(add_query, (session_title, session_date, session_duration, session_notes, session["user_id"]))
         connection.commit()
 
     flash("Session added successfully", "success")

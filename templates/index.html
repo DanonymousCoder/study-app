@@ -60,6 +60,12 @@
                 <li><a href="#"><img src="../static/icons/Data settings.png" alt="Settings"
                             class="{{'active' if request.endpoint == 'settings_page' else ' '}}"></a></li>
             </ul>
+
+            <div class="bottom">
+                <a class="logout" href="{{url_for('logout')}}">
+                    <i class="bx bx-arrow-out-left-square-half"></i>
+                </a>
+            </div>
         </aside>
 
 
@@ -69,7 +75,6 @@
     </div>
 
     <script>
-
         // console.log(labels)
 
         /**

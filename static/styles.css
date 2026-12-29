@@ -54,6 +54,19 @@ aside li {
     font-size: 1.75rem;
 }
 
+aside .bottom {
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 2em 0;
+}
+
+aside .bottom i {
+    font-size: 2rem;
+    color: #172033;
+}
+
 main {
     background-color: #F7F8FC;
     width: 100%;
@@ -348,6 +361,7 @@ main {
 
 .charts .chart-top select {
     padding: .75em 1em;
+    border-radius: 8px;
 }
 
 .activities-chart-container {
@@ -371,6 +385,14 @@ main {
     height: 100%;
     max-height: 500px;
     border-radius: 13px;
+}
+
+.pie-wrapper {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 3em 0;
+    justify-content: space-between;
 }
 
 .logged-sessions {
@@ -443,6 +465,7 @@ table .action-items button {
     color: #FFFFFF;
     padding: 1em 2em;
     border-radius: 8px;
+    margin-top: 2em;
 }
 
 
@@ -761,7 +784,7 @@ body:has(.auth-page) {
     top: 20px;
     border-radius: 12px;
     border: none;
-    right: 10px;
+    right: 20px;
     left: auto;
     animation: slide-in .7s ease-out;
 }

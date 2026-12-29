@@ -5,25 +5,32 @@
 
     {% set successes = get_flashed_messages(category_filter=["success"]) %}
     {% if successes %}
-    <div class="alert-div" role="alert">
-        <i class="bx bx-x close-btn" style="font-size: 1.5em; font-weight: bold;" data-bs-dismiss="alert"
-            aria-label="Close"></i>
+    <dialog class="alert-div" role="alert" open>
+        <form method="dialog">
+            <button type="button" id="close-alert"><i class="bx bx-x close-btn"
+                    style="font-size: 1.5em; font-weight: bold;" data-bs-dismiss="alert"
+                    aria-label="Close"></i></button>
+        </form>
 
         {% for success in successes %}
         <p class="alert-text">{{success}}</p>
         {% endfor %}
-    </div>
+    </dialog>
     {% endif %}
 
     {% set errors = get_flashed_messages(category_filter=["error"]) %}
     {% if errors %}
-    <div class="alert-div" role="alert">
-        <i class="bx bx-x close-btn" style="font-size: 1.5rem; font-weight: bold;" data-bs-dismiss="alert"
-            aria-label="Close"></i>
+    <dialog class="alert-div" role="alert" open>
+        <form method="dialog">
+            <button type="button" id="close-alert">
+                <i class="bx bx-x close-btn" style="font-size: 1.5rem; font-weight: bold;" data-bs-dismiss="alert"
+                    aria-label="Close"></i>
+            </button>
+        </form>
         {% for success in errors %}
         <p class="alert-text">{{success}}</p>
         {% endfor %}
-    </div>
+    </dialog>
     {% endif %}
 
     <section class="home-page" id="home">
@@ -139,8 +146,10 @@
                             <i class="bx bx-dots-horizontal-rounded"></i>
                         </div>
                     </div>
-                    <canvas id="coursesChart" data-titles='{{group_titles|tojson|safe}}'
-                        data-durations='{{group_durations|tojson|safe}}'></canvas>
+                    <div class="pie-wrapper">
+                        <canvas id="coursesChart" data-titles='{{group_titles|tojson|safe}}'
+                            data-durations='{{group_durations|tojson|safe}}'></canvas>
+                    </div>
                 </div>
             </div>
 
@@ -185,7 +194,7 @@
                 </table>
 
                 <div class="log-a-session">
-                    <a href="#">+ Log Session</a>
+                    <a href="{{url_for('log_page')}}">+ Log Session</a>
                 </div>
             </div>
         </div>
@@ -286,12 +295,27 @@
                 legend: {
                     position: 'right',
                     labels: {
-                        color: '#06B6D4'
+                        color: '#172033',
+                        font: { weight: 'bold', size: 13 }
                     }
                 }
             }
         }
     })
+
+    const alertDiv = document.querySelector(".alert-div")
+
+    if (alertDiv) {
+        function dismiss() {
+            alertDiv.classList.add("closing")
+            alertDiv.addEventListener("animationend", () => alertDiv.close(), { once: true })
+        }
+
+        setTimeout(dismiss, 4000)
+
+        const closeBtn = document.querySelector("#close-alert")
+        closeBtn.addEventListener("click", dismiss)
+    }
 </script>
 
 {% endblock %}
