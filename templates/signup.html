@@ -17,6 +17,37 @@
 </head>
 
 <body>
+
+    {% set successes = get_flashed_messages(category_filter=["success"]) %}
+    {% if successes %}
+    <dialog class="alert-div" role="alert" open>
+        <form method="dialog">
+            <button type="button" id="close-alert">
+                <i class="bx bx-x close-btn" style="font-size: 1.5em; font-weight: bold;" data-bs-dismiss="alert"
+                    aria-label="Close"></i>
+            </button>
+        </form>
+
+        {% for success in successes %}
+        <p class="alert-text">{{success}}</p>
+        {% endfor %}
+    </dialog>
+    {% endif %}
+
+    {% set errors = get_flashed_messages(category_filter=["error"]) %}
+    {% if errors %}
+    <dialog class="alert-div" role="alert" open>
+        <form method="dialog">
+            <button type="button" id="close-alert"><i class="bx bx-x close-btn"
+                    style="font-size: 1.5rem; font-weight: bold;" data-bs-dismiss="alert"
+                    aria-label="Close"></i></button>
+        </form>
+        {% for success in errors %}
+        <p class="alert-text">{{success}}</p>
+        {% endfor %}
+    </dialog>
+    {% endif %}
+
     <section class="auth-page" id="signup-page">
         <div class="left">
 
@@ -87,7 +118,7 @@
 
                 <div class="action-items-1">
                     <div class="remember">
-                        <input type="checkbox" name="remember">
+                        <input type="checkbox" name="remember" required>
                         <label for="remember">I agree to the <a href="#">Terms</a> and <a href="#">Privacy
                                 Policy</a>.</label>
                     </div>
@@ -103,6 +134,24 @@
             </form>
         </div>
     </section>
+
+
+    <script>
+        const alertDiv = document.querySelector(".alert-div")
+
+        if (alertDiv) {
+            function dismiss() {
+                alertDiv.classList.add("closing")
+                alertDiv.addEventListener("animationend", () => alertDiv.close(), { once: true })
+            }
+
+            setTimeout(dismiss, 4000)
+
+            const closeBtn = document.querySelector("#close-alert")
+            closebtn.addEventListener("click", dismiss)
+        }
+
+    </script>
 </body>
 
 </html>

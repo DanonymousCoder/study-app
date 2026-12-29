@@ -101,7 +101,7 @@ def home():
         return render_template("dashboard.html", sessions=rows, total_duration=total_duration, total_daily_duration=total_daily_duration, total_weekly_duration=total_weekly_duration, target_daily_hours=target_daily_hours, target_weekly_hours=target_weekly_hours, dailyWidthValue=fillDailyWidth, weeklyWidthValue=fillWeeklyWidth, chart_dates=chart_dates, chart_durations=chart_durations, current_streak=current_streak, group_titles=group_titles, group_durations=group_durations)
 
 
-@app.route("/login", methods=["GET"])
+@app.route("/login", methods=["GET", "POST"])
 def login_page():
     return render_template("login.html")
 
@@ -119,16 +119,15 @@ def signup_page():
 
             try:
                 cursor.execute(add_query, (email, full_name, password))
-                connection.commit()
+                new_user_id = cursor.lastrowid
+                cursor.execute("INSERT INTO study_goal (daily_goal, weekly_goal, user_id) VALUES (?, ?, ?)", (4, 25, new_user_id))
+                
+                session["user_id"] = new_user_id
+                session["user_name"] = full_name
             except sqlite3.IntegrityError:
                 flash("An account with that email already exists", "error")
 
-
-            new_user_id = cursor.lastrowid
-            cursor.execute("INSERT INTO study_goal (daily_goal, weekly_goal, user_id) VALUES (?, ?, ?)", (new_user_id, 4, 25))
-
-        session["user_id"] = new_user_id
-        session["user_name"] = full_name
+                return redirect(url_for('signup_page'))
 
         return redirect(url_for('home'))
 

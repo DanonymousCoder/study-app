@@ -458,6 +458,10 @@ table .action-items button {
     Login page
 */
 
+body:has(.auth-page) {
+    position: relative;
+}
+
 .auth-page {
     display: flex;
     height: 100vh;
@@ -740,4 +744,68 @@ table .action-items button {
 
 #signup-page form {
     padding: 4em 12em;
+}
+
+
+/**
+    Alert Modal
+*/
+
+.alert-div[open] {
+    position: fixed;
+    display: flex;
+    gap: 1em;
+    align-items: center;
+    background-color: #F4F0FF;
+    padding: 2em;
+    top: 20px;
+    border-radius: 12px;
+    border: none;
+    right: 10px;
+    left: auto;
+    animation: slide-in .7s ease-out;
+}
+
+.alert-div.closing {
+    animation: slide-out .3s ease-in forwards;
+}
+
+@keyframes slide-in {
+    from {
+        transform: translateX(120%);
+        opacity: .5;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slide-out {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(120%);
+        opacity: .5;
+    }
+}
+
+.alert-text {
+    color: #172033;
+    font-size: 1rem;
+}
+
+.alert-div button {
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+.alert-div i {
+    cursor: pointer;
+    font-size: .75rem;
 }
