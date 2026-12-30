@@ -1,0 +1,33 @@
+{% extends "index.html" %}
+
+{% block content %}
+<section class="analytics-page">
+    <nav>
+        <div class="left">
+            <h1>Study app</h1>
+            <p>/ Dashboard</p>
+        </div>
+        <div class="right">
+            <div class="streak">
+                <i class="bx bx-fire-1"></i>
+                <p>{{current_streak}} Day streak</p>
+            </div>
+
+            <div class="user">
+                <p>{{ session.get('user_name')}}</p>
+            </div>
+        </div>
+    </nav>
+
+    <div class="analytics-page-body">
+        <div class="analytics-page-head">
+            <div class="left">
+                <h3>Course Analytics</h3>
+                <p>See how your study time is split across courses.</p>
+            </div>
+            <a href="#">Export CSV</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
