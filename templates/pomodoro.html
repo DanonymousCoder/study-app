@@ -27,31 +27,41 @@
 
         <div class="pom-body">
             <div class="left">
-                <p class="head">Focus timer</p>
-                <p class="sub">Choose a mode, then start when you’re ready.</p>
+                <div class="pom-head">
+                    <p class="head">Focus timer</p>
+                    <p class="sub">Choose a mode, then start when you’re ready.</p>
+                </div>
 
                 <div class="pomodoro">
                     <ul class="type">
-                        <li>Focus</li>
-                        <li>Short break</li>
-                        <li>Long break</li>
+                        <button type="button">
+                            <li class="active">Focus</li>
+                        </button>
+                        <button type="button">
+                            <li>Short break</li>
+                        </button>
+                        <button type="button">
+                            <li>Long break</li>
+                        </button>
                     </ul>
 
                     <div class="pomodoro-timer">
                         <p class="title">FOCUS SESSION</p>
-                        <p class="time">25:00</p>
+                        <h2 class="time">25:00</h2>
                         <p>Ready to start</p>
                     </div>
 
                     <div class="action-btns">
-                        <a href="#">Start focus</a>
-                        <a href="#">Reset</a>
+                        <button type="button"><a href="#" class="have-bg">Start focus</a></button>
+                        <button type="button"><a href="#">Reset</a></button>
                     </div>
                 </div>
             </div>
             <div class="right">
-                <p class="head">Session setup</p>
-                <p class="sub">Give this focus block a course and a title.</p>
+                <div class="side-head">
+                    <p class="head">Session setup</p>
+                    <p class="sub">Give this focus block a course and a title.</p>
+                </div>
 
                 <form action="#">
                     <div class="course">
@@ -67,19 +77,21 @@
 
                 <hr>
 
-                <p class="head">Timer lengths</p>
-                <p class="sub">Switch modes to take a break.</p>
+                <div class="side-footer">
+                    <p class="head">Timer lengths</p>
+                    <p class="sub">Switch modes to take a break.</p>
+                </div>
 
                 <div class="session">
-                    <p>Focus</p>
+                    <p class="session-type">Focus</p>
                     <p>25 min</p>
                 </div>
                 <div class="session">
-                    <p>Short break</p>
+                    <p class="session-type">Short break</p>
                     <p>5 min</p>
                 </div>
                 <div class="session">
-                    <p>Long break</p>
+                    <p class="session-type">Long break</p>
                     <p>15 min</p>
                 </div>
             </div>
@@ -96,5 +108,34 @@
         </div>
     </div>
 </section>
+
+
+<script>
+    const sessionTypeBtns = document.querySelectorAll(".pomodoro .type li")
+    const time = document.querySelector(".pomodoro-timer .time")
+
+    const timeArr = [
+        "25:00",
+        "5:00",
+        "15:00"
+    ]
+
+    sessionTypeBtns.forEach((sessionTypeBtn, index) => {
+        sessionTypeBtn.addEventListener("click", () => {
+            sessionTypeBtns.forEach((sessionTypeBtn) => {
+                sessionTypeBtn.classList.remove("active")
+            })
+
+            sessionTypeBtn.classList.add("active")
+            time.textContent = timeArr[index]
+        })
+    })
+
+    let timeLeft = 25 * 60
+
+    function formatTimeToSeconds() {
+
+    }
+</script>
 
 {% endblock %}

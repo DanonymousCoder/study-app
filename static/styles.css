@@ -849,10 +849,10 @@ body:has(.auth-page) {
 */
 
 .pomodoro-page {
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    gap: 2em;
+    gap: 1em;
 }
 
 .pomodoro-body {
@@ -875,31 +875,231 @@ body:has(.auth-page) {
 .pom-body .left {
     background-color: #FFFFFF;
     padding: 2em;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 3em;
+}
+
+.pom-head {
+    display: flex;
+    flex-direction: column;
+    gap: .75em;
+}
+
+.pomodoro {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+}
+
+.pomodoro button {
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+.pomodoro .type {
+    display: flex;
+    gap: 1em;
+    background-color: #F7F8FC;
+    padding: 1em;
+    border-radius: 10px;
+}
+
+.pomodoro .type li {
+    background-color: #FFFFFF;
+    border: 1px solid #E3E8EF;
+    color: #172033;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 1em 2em;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.pomodoro .type .active {
+    color: #6D28D9;
+    background-color: #EDE9FE;
+}
+
+.pomodoro .pomodoro-timer {
+    border: 10px solid #C4B5FD;
+    border-radius: 50%;
+    padding: 4em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+    width: 300px;
+    background-color: #FAF8FF;
+    gap: 1em;
+}
+
+.pomodoro .pomodoro-timer p {
+    color: #64748B;
+    font-size: 1rem;
+}
+
+.pomodoro .pomodoro-timer .title {
+    color: #6D28D9;
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+.pomodoro .pomodoro-timer .time {
+    color: #172033;
+    font-size: 4rem;
+    font-weight: 600;
+}
+
+.pomodoro .action-btns {
+    display: flex;
+    gap: 1em;
+}
+
+.pomodoro .action-btns a {
+    border: 1px solid #E3E8EF;
+    padding: 1em 2.5em;
+    border-radius: 10px;
+}
+
+.pomodoro .action-btns .have-bg {
+    background-color: #7C3AED;
+    color: #FFFFFF;
+    border-radius: 8px;
+    padding: 1em;
 }
 
 .pom-body .right {
     background-color: #FFFFFF;
     padding: 2em;
+    border-radius: 12px;
 }
 
-.pom-body p.head {
+.pom-body .right .side-head,
+.pom-body .right .side-footer {
+    display: flex;
+    flex-direction: column;
+    gap: .75em;
+}
+
+.pom-body p.head,
+.pomodoro-bottom p.head {
     color: #172033;
     font-size: 1.5rem;
 }
 
-.pom-body p.sub {
+.pom-body p.sub,
+.pomodoro p.sub {
     color: #64748B;
     font-size: 1rem;
+}
+
+.pomodoro {
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
 }
 
 .pom-body .right {
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     gap: 1em;
+}
+
+.pom-body .right form {
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+}
+
+.pom-body .right .course,
+.pom-body .right .session-title {
+    display: flex;
+    flex-direction: column;
+    gap: .75em;
+}
+
+.pom-body .right label {
+    color: #64748B;
+}
+
+.pom-body .right input {
+    width: 100%;
+    padding: 1em;
+    border-radius: 8px;
+    border: 1px solid #E3E8EF;
+    color: #172033;
+}
+
+.pom-body .right input::placeholder {
+    color: #172033;
+}
+
+.pom-body .right hr {
+    border: 1px solid #E3E8EF;
+}
+
+.pom-body .right .session {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.pom-body .session p {
+    color: #64748B;
+    background-color: #F7F8FC;
+    font-weight: 500;
+    font-size: .75rem;
+    padding: .7em 2em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+}
+
+.pom-body .right .session .session-type {
+    color: #172033;
+    font-weight: 500;
+    font-size: 1rem;
+    background: transparent;
+    padding: 0;
 }
 
 .pomodoro-bottom {
     display: flex;
     width: 100%;
     justify-content: space-between;
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    padding: 2em;
+}
+
+.pomodoro-bottom .head {
+    color: #172033;
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+.pomodoro-bottom .sub {
+    color: #64748B;
+    font-size: 1rem;
+}
+
+.pomodoro-bottom .right {
+    background-color: #EDE9FE;
+    color: #6D28D9;
+    font-weight: 500;
+    font-size: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1em 2em;
+    border-radius: 8px;
 }

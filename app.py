@@ -184,7 +184,9 @@ def goals_page():
 @app.route("/pomodoro", methods=["GET"])
 @login_required
 def pomodoro_page():
-    return render_template("pomodoro.html")
+    current_streak = get_streak(session["user_id"])
+
+    return render_template("pomodoro.html", current_streak=current_streak)
 
 @app.route("/add", methods=["POST"])
 @login_required
@@ -367,4 +369,12 @@ def calculate_streak(streak_data):
 
     return streak
 
-    
+def get_streak(user_id):
+
+    with sqlite3.connect("focus.db") as connection:
+        cursor = connection.cursor()
+
+        cursor.execute("SELECT DISTINCT s_date FROM sessions WHERE user_id = ? ORDER BY s_date DESC", (user_id,))
+        dates = [row[0] for row in cursor.fetchall()]
+
+    return calculate_streak(dates)
