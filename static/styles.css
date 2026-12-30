@@ -1113,6 +1113,7 @@ body:has(.auth-page) {
     display: flex;
     flex-direction: column;
     gap: 3em;
+    height: 100vh;
 }
 
 .analytics-page-head {
@@ -1120,6 +1121,10 @@ body:has(.auth-page) {
     justify-content: space-between;
     width: 100%;
     padding: 2em;
+}
+
+.analytics-page-head h3 {
+    font-size: 2.5rem;
 }
 
 .analytics-page-head a {
@@ -1130,4 +1135,33 @@ body:has(.auth-page) {
     border: 1px solid #DCE2EA;
     border-radius: 8px;
     padding: 1em 2em;
+}
+
+.analytics-page .analytics-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2em;
+    padding: 0 2em;
+}
+
+.analytics-page .card {
+    background-color: #FFFFFF;
+    padding: 2em;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    border-radius: 12px;
+    align-items: flex-start;
+}
+
+.analytics-cards .card p.main {
+    color: #172033;
+    font-size: 3rem;
+    font-weight: 600;
+}
+
+.analytics-cards .card p {
+    color: #64748B;
+    font-weight: 500;
+    font-size: 1rem;
 }

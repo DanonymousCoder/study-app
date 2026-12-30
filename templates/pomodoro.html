@@ -35,13 +35,13 @@
                 <div class="pomodoro">
                     <ul class="type">
                         <button type="button">
-                            <li class="active">Focus</li>
+                            <li class="active"><button type="button">Focus</button></li>
                         </button>
                         <button type="button">
-                            <li>Short break</li>
+                            <li><button type="button">Short break</button></li>
                         </button>
                         <button type="button">
-                            <li>Long break</li>
+                            <li><button type="button">Long break</button></li>
                         </button>
                     </ul>
 
@@ -111,13 +111,11 @@
 
 
 <script>
-    const sessionTypeBtns = document.querySelectorAll(".pomodoro .type li")
+    const sessionTypeBtns = document.querySelectorAll(".pomodoro .type button")
     const time = document.querySelector(".pomodoro-timer .time")
     const startTimer = document.querySelector("#start-timer")
     const resetTimer = document.querySelector("#reset-timer")
     const timeText = document.querySelector(".time-text")
-    const course = document.querySelector(".pom-body .course").value
-    const sessionTitle = document.querySelector(".pom-body .session-title")
 
     const timeArr = [
         25 * 60,
@@ -129,9 +127,7 @@
     time.textContent = String(timeArr[currentCount] / 60).padStart(2, "0") + ":00"
     console.log(time.textContent)
 
-    const formData = new formData()
-    formData.append("title", course)
-    console.log(course)
+    const formData = new FormData()
 
     sessionTypeBtns.forEach((sessionTypeBtn, index) => {
         sessionTypeBtn.addEventListener("click", () => {
@@ -142,6 +138,8 @@
             sessionTypeBtn.classList.add("active")
             time.textContent = String(timeArr[index] / 60).padStart(2, "0") + ":00"
             clearInterval(intervalId)
+            intervalId = null
+            timeLeft = timeArr[currentCount]
             console.log(time.textContent)
             currentCount = index
         })
@@ -187,11 +185,25 @@
 
         if (timeLeft == 0) {
             clearInterval(intervalId)
+            intervalId = null
+            timeLeft = timeArr[currentCount]
             setTimeout(() => { timeText.textContent = "Done" }, 5000)
             timeText.textContent = "Ready to start."
 
             if (currentCount == 0) {
-                fetch("/add", { method: "POST" })
+
+                const course = document.querySelector(".pom-body #course").value.trim()
+                const sessionTitle = document.querySelector(".pom-body #session-title").value.trim()
+
+                if (course == "") {
+                    formData.append("title", "Pomodoro")
+                } else {
+                    formData.append("title", course)
+                }
+
+                formData.append("duration", timeArr[currentCount] / 60)
+                formData.append("notes", sessionTitle)
+                fetch("/add", { method: "POST", body: formData }).then(timeText.textContent = "Session logged")
             }
         }
     }
