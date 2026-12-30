@@ -54,11 +54,11 @@
                 <li><a href="{{ url_for('pomodoro_page') }}" id="log-session-btn"
                         class="{{'active' if request.endpoint == 'pomodoro_page' else ' '}}"><img
                             src="../static/icons/Pomodoro timer.png" alt="Pomodoro"></a></li>
-                <li><a href="{{ url_for('goals_page') }}" id="goals-page-btn"
-                        class="{{'active' if request.endpoint == 'goals_page' else ' '}}"><img
+                <li><a href="{{ url_for('analytics_page') }}" id="goals-page-btn"
+                        class="{{'active' if request.endpoint == 'analytics_page' else ' '}}"><img
                             src="../static/icons/Course analytics.png" alt="Analytics"></a></li>
-                <li><a href="#"><img src="../static/icons/Data settings.png" alt="Settings"
-                            class="{{'active' if request.endpoint == 'settings_page' else ' '}}"></a></li>
+                <li><a href="{{url_for('goals_page')}}"><img src="../static/icons/Data settings.png" alt="Settings"
+                            class="{{'active' if request.endpoint == 'goals_page' else ' '}}"></a></li>
             </ul>
 
             <div class="bottom">

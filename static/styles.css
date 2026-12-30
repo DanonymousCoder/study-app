@@ -961,7 +961,7 @@ body:has(.auth-page) {
     gap: 1em;
 }
 
-.pomodoro .action-btns a {
+.pomodoro .action-btns button {
     border: 1px solid #E3E8EF;
     padding: 1em 2.5em;
     border-radius: 10px;
@@ -1102,4 +1102,32 @@ body:has(.auth-page) {
     align-items: center;
     padding: 1em 2em;
     border-radius: 8px;
+}
+
+
+/*
+* Analytics Page
+*/
+
+.analytics-page {
+    display: flex;
+    flex-direction: column;
+    gap: 3em;
+}
+
+.analytics-page-head {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding: 2em;
+}
+
+.analytics-page-head a {
+    background-color: #FFFFFF;
+    color: #172033;
+    font-weight: 600;
+    font-size: 1rem;
+    border: 1px solid #DCE2EA;
+    border-radius: 8px;
+    padding: 1em 2em;
 }

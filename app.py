@@ -188,6 +188,13 @@ def pomodoro_page():
 
     return render_template("pomodoro.html", current_streak=current_streak)
 
+@app.route("/analytics", methods=["GET"])
+@login_required
+def analytics_page():
+    current_streak = get_streak(session["user_id"])
+
+    return render_template("analytics.html", current_streak=current_streak)
+
 @app.route("/add", methods=["POST"])
 @login_required
 def add_session():
