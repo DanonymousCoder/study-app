@@ -48,12 +48,12 @@
                     <div class="pomodoro-timer">
                         <p class="title">FOCUS SESSION</p>
                         <h2 class="time">25:00</h2>
-                        <p>Ready to start</p>
+                        <p class="time-text">Ready to start</p>
                     </div>
 
                     <div class="action-btns">
-                        <button type="button"><a href="#" class="have-bg">Start focus</a></button>
-                        <button type="button"><a href="#">Reset</a></button>
+                        <button type="button" id="start-timer" class="have-bg">Start focus</button>
+                        <button type="button" id="reset-timer">Reset</button>
                     </div>
                 </div>
             </div>
@@ -66,12 +66,12 @@
                 <form action="#">
                     <div class="course">
                         <label for="course">Course tag</label>
-                        <input type="text" placeholder="Computer Systems">
+                        <input type="text" name="course" id="course" placeholder="Computer Systems">
                     </div>
 
                     <div class="session-title">
                         <label for="session-title">Session title</label>
-                        <input type="text" placeholder="Cache mapping review">
+                        <input type="text" name="session-title" id="session-title" placeholder="Cache mapping review">
                     </div>
                 </form>
 
@@ -113,12 +113,19 @@
 <script>
     const sessionTypeBtns = document.querySelectorAll(".pomodoro .type li")
     const time = document.querySelector(".pomodoro-timer .time")
+    const startTimer = document.querySelector("#start-timer")
+    const resetTimer = document.querySelector("#reset-timer")
+    const timeText = document.querySelector(".time-text")
 
-    const timeArr = [
-        "25:00",
-        "5:00",
-        "15:00"
-    ]
+    const timeArr = {
+        _25: "25:00",
+        _5: "5:00",
+        _15: "15:00"
+    }
+
+    let currentCount = 0
+    time.textContent = Object.values(timeArr)[0]
+    console.log(time.textContent)
 
     sessionTypeBtns.forEach((sessionTypeBtn, index) => {
         sessionTypeBtn.addEventListener("click", () => {
@@ -127,14 +134,36 @@
             })
 
             sessionTypeBtn.classList.add("active")
-            time.textContent = timeArr[index]
+            time.textContent = Object.values(timeArr)[index]
+            console.log(time.textContent)
+            currentCount = index
         })
     })
 
+
     let timeLeft = 25 * 60
+    let intervalId = null
 
-    function formatTimeToSeconds() {
 
+    function formatTimeToSeconds(seconds) {
+        let time_in_minutes = Math.floor(seconds / 60)
+        let time_in_seconds = seconds % 60
+
+        return String(time_in_minutes).padStart(2, "0") + ":" + String(time_in_seconds).padStart(2, "0")
+    }
+
+    startTimer.addEventListener("click", () => {
+        intervalId = setInterval(tick, 1000)
+
+        timeText.textContent = "tick, tock...."
+    })
+
+    function tick() {
+        timeLeft -= 1
+        console.log(formatTimeToSeconds(timeLeft))
+        time.textContent = formatTimeToSeconds(timeLeft)
+
+        if (timeLeft == 0) { clearInterval(intervalId) }
     }
 </script>
 
