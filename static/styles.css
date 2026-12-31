@@ -1138,7 +1138,7 @@ body:has(.auth-page) {
     display: flex;
     flex-direction: column;
     gap: 3em;
-    height: 100vh;
+    min-height: 100vh;
 }
 
 .analytics-page-head {
@@ -1265,21 +1265,23 @@ body:has(.auth-page) {
 }
 
 .analytics-page .bar-container .progress-bar-filler {
-    background-color: #8B5CF6;
+    background-color: var(--colour);
     height: 100%;
     width: calc(var(--width-value) * 1%);
     border-radius: 3px;
 }
 
-.bar-container p.title {
-    color: #172033;
-    font-weight: 500;
+.analytics-page .bar-container p {
+    color: var(--colour);
     font-size: 1rem;
 }
 
-.bar-container p {
-    color: #8B5CF6;
+.bar-container p.title {
+    color: #172033;
+    font-weight: 500;
+    font-size: 1.35rem;
 }
+
 
 .analytics-cards-2 .weekly-goal {
     background-color: #FFFFFF;
@@ -1291,4 +1293,27 @@ body:has(.auth-page) {
     display: flex;
     flex-direction: column;
     gap: 1em;
+}
+
+.analytics-cards-2 .weekly-goal .progress-bar {
+    height: 8px;
+    border-radius: 3px;
+    background-color: #F7F8FC;
+}
+
+.analytics-cards-2 .weekly-goal .progress-bar .progress-bar-filler {
+    height: 100%;
+    width: calc(var(--width-value) * 1%);
+    border-radius: 3px;
+    background-color: #06B6D4;
+}
+
+.analytics-cards-2 .weekly-goal .main-text {
+    color: #172033;
+    font-size: 2rem;
+}
+
+.analytics-cards-2 .weekly-goall .percent {
+    text-align: right;
+    width: 100%;
 }

@@ -62,7 +62,7 @@
 
                 <div class="body">
                     {% for course in coursesList %}
-                    <div class="bar-container">
+                    <div class="bar-container" style=" --colour: {{course.colour}}">
                         <div class="bar-label">
                             <p class="title">{{course.name}}</p>
                             <p>{{course.duration}} hrs</p>
@@ -82,7 +82,36 @@
                     <p class="head">Weekly goal</p>
                     <p class="sub">Your progress toward 25 study hours</p>
                 </div>
+
+                <p class="main-text">{{total_weekly_duration}} / {{ weekly_goal_num }} hrs</p>
+                <p class="percent">{{ weekly_percent }}%</p>
+                <div class="progress-bar">
+                    <div class="progress-bar-filler" style="--width-value: {{weekly_percent}};"></div>
+                </div>
+
+                <p>{{weekly_goal_num - total_weekly_duration}} hours to go</p>
+                <p>You’ve logged {{ total_weekly_duration }} hours so far this week.</p>
             </div>
+        </div>
+
+        <div class="analytics-footer">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="head">Course breakdown</th>
+                    </tr>
+                    <tr>
+                        <th class="sub">Each course’s share of your total study time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Computer Systems</td>
+                        <td>10.5 hrs</td>
+                        <td>49%</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </div>
 </section>
