@@ -1165,3 +1165,45 @@ body:has(.auth-page) {
     font-weight: 500;
     font-size: 1rem;
 }
+
+.analytics-cards-2 {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1em;
+    margin-top: 2em;
+    padding: 2em;
+}
+
+.analytics-cards-2 .top .head {
+    color: #172033;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.analytics-cards-2 .top .sub {
+    color: #64748B;
+    font-size: .75rem;
+}
+
+.analytics-cards-2 .by-course {
+    background-color: #FFFFFF;
+    padding: 2em;
+    border-radius: 13px;
+}
+
+.analytics-cards-2 .by-course .top {
+    display: flex;
+    justify-content: space-between;
+}
+
+.analytics-cards-2 .weekly-goal {
+    background-color: #FFFFFF;
+    padding: 2em;
+    border-radius: 13px;
+}
+
+.analytics-cards-2 .weekly-goal .top {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}

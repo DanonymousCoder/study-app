@@ -31,18 +31,74 @@
         <div class="analytics-cards">
             <div class="card">
                 <p>Study time this week</p>
-                <p class="main">{{total_weekly_duration}}</p>
+                <p class="main">{{total_weekly_duration if total_weekly_duration else "Log a session"}}</p>
                 <p>Oct 29 – Nov 4, 2026</p>
             </div>
             <div class="card">
                 <p>Weekly target</p>
-                <p class="main">{{total_weekly_duration}}%</p>
+                <p class="main">{{((total_weekly_duration/weekly_goal_num) * 100) + "%" if
+                    ((total_weekly_duration/weekly_goal_num) * 100) else "Log a session"}}</p>
                 <p>21.5 of 25 hrs</p>
             </div>
             <div class="card">
                 <p>Courses studied</p>
-                <p class="main">3</p>
+                <p class="main">{{num_session_rows}}</p>
                 <p>This week</p>
+            </div>
+        </div>
+
+        <div class="analytics-cards-2">
+            <div class="by-course">
+                <div class="top">
+                    <div class="left">
+                        <p class="head">Study time by course</p>
+                        <p class="sub">Hours logged per course this week</p>
+                    </div>
+
+                    <select name="for-duraton" id="for-duration">
+                        <option value="7">This week</option>
+                        <option value="1">Today</option>
+                    </select>
+                </div>
+
+                <div class="body">
+                    <div class="bar-container">
+                        <div class="bar-label">
+                            <p>Computer Systems</p>
+                            <p>10.5 hrs</p>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div class="progress-bar-filler"></div>
+                        </div>
+                    </div>
+                    <div class="bar-container">
+                        <div class="bar-label">
+                            <p>Mathematics</p>
+                            <p>6.5 hrs</p>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div class="progress-bar-filler"></div>
+                        </div>
+                    </div>
+                    <div class="bar-container">
+                        <div class="bar-label">
+                            <p>Signal Processing</p>
+                            <p>10.5 hrs</p>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div class="progress-bar-filler"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="weekly-goal">
+                <div class="top">
+                    <p class="head">Weekly goal</p>
+                    <p class="sub">Your progress toward 25 study hours</p>
+                </div>
             </div>
         </div>
     </div>

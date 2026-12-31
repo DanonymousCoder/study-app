@@ -194,9 +194,10 @@ def analytics_page():
     current_streak = get_streak(session["user_id"])
 
     with sqlite3.connect("focus.db") as connection:
+        connection.row_factory = sqlite3.Row
         cursor = connection.cursor()
 
-        seven_days_ago = (date.today() - timedelta(days=7).strftime("%Y-%m-%d"))
+        seven_days_ago = (date.today() - timedelta(days=7)).strftime("%Y-%m-%d")
         cursor.execute("SELECT SUM(duration) AS weekly_total_duration FROM sessions WHERE s_date = ? AND user_id = ?", (seven_days_ago, session["user_id"]))
         weekly_sum_row = cursor.fetchone()
 
@@ -209,17 +210,21 @@ def analytics_page():
 
         total_duration = round(sum_row["total_duration"] / 60, 1) if sum_row["total_duration"] else 0
         total_daily_duration = round(daily_sum_row["total_daily_duration"] / 60, 1) if daily_sum_row["total_daily_duration"] else 0
-        total_weekly_duration = round(weekly_sum_row["weekly_total_duration"])
+        total_weekly_duration = round(weekly_sum_row["weekly_total_duration"] / 60, 1) if weekly_sum_row["weekly_total_duration"] else 0
 
         cursor.execute("SELECT daily_goal, weekly_goal FROM study_goal WHERE user_id = ?", (session["user_id"],))
         goal_row = cursor.fetchone()
 
+        cursor.execute("SELECT COUNT(DISTINCT title) from sessions WHERE user_id = ? AND s_date >= ?", (session["user_id"], seven_days_ago))
+        num_session_rows = cursor.fetchone()[0]
+
         if not goal_row:
             goal_row = [4, 25]
 
-        
+        daily_goal_num =    goal_row[0]
+        weekly_goal_num = goal_row[1]
 
-    return render_template("analytics.html", current_streak=current_streak, total_weekly_duration=total_weekly_duration, total_daily_duration=total_daily_duration, total_duration=total_duration)
+    return render_template("analytics.html", current_streak=current_streak, total_weekly_duration=total_weekly_duration, total_daily_duration=total_daily_duration, total_duration=total_duration, daily_goal_num=daily_goal_num, weekly_goal_num=weekly_goal_num, num_session_rows=num_session_rows)
 
 @app.route("/add", methods=["POST"])
 @login_required
