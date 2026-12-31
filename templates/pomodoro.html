@@ -34,15 +34,9 @@
 
                 <div class="pomodoro">
                     <ul class="type">
-                        <button type="button">
-                            <li class="active"><button type="button">Focus</button></li>
-                        </button>
-                        <button type="button">
-                            <li><button type="button">Short break</button></li>
-                        </button>
-                        <button type="button">
-                            <li><button type="button">Long break</button></li>
-                        </button>
+                        <li><button type="button" class="active">Focus</button></li>
+                        <li><button type="button">Short break</button></li>
+                        <li><button type="button">Long break</button></li>
                     </ul>
 
                     <div class="pomodoro-timer">
@@ -118,7 +112,7 @@
     const timeText = document.querySelector(".time-text")
 
     const timeArr = [
-        25 * 60,
+        .1 * 60,
         5 * 60,
         15 * 60
     ]
@@ -136,12 +130,15 @@
             })
 
             sessionTypeBtn.classList.add("active")
+
             time.textContent = String(timeArr[index] / 60).padStart(2, "0") + ":00"
+            console.log(time.textContent)
+
             clearInterval(intervalId)
             intervalId = null
-            timeLeft = timeArr[currentCount]
-            console.log(time.textContent)
+
             currentCount = index
+            timeLeft = timeArr[currentCount]
         })
     })
 
@@ -172,10 +169,15 @@
     })
 
     resetTimer.addEventListener("click", () => {
+
         clearInterval(intervalId)
         intervalId = null
+
+        timeLeft = timeArr[currentCount]
+
         time.textContent = String(timeArr[currentCount] / 60).padStart(2, "0") + ":00"
         startTimer.textContent = "Start focus"
+
     })
 
     function tick() {
@@ -186,6 +188,7 @@
         if (timeLeft == 0) {
             clearInterval(intervalId)
             intervalId = null
+
             timeLeft = timeArr[currentCount]
             setTimeout(() => { timeText.textContent = "Done" }, 5000)
             timeText.textContent = "Ready to start."
@@ -203,7 +206,15 @@
 
                 formData.append("duration", timeArr[currentCount] / 60)
                 formData.append("notes", sessionTitle)
-                fetch("/add", { method: "POST", body: formData }).then(timeText.textContent = "Session logged")
+                fetch("/add", { method: "POST", body: formData })
+                    .then(() => {
+                        if (response.ok) {
+                            timeText.textContent = "Session logged"
+                        } else {
+                            timeText.textContent = "Failed to log session"
+                        }
+                    })
+                    .catch(() => timeText.textContent = "Failed to log session")
             }
         }
     }

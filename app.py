@@ -193,7 +193,33 @@ def pomodoro_page():
 def analytics_page():
     current_streak = get_streak(session["user_id"])
 
-    return render_template("analytics.html", current_streak=current_streak)
+    with sqlite3.connect("focus.db") as connection:
+        cursor = connection.cursor()
+
+        seven_days_ago = (date.today() - timedelta(days=7).strftime("%Y-%m-%d"))
+        cursor.execute("SELECT SUM(duration) AS weekly_total_duration FROM sessions WHERE s_date = ? AND user_id = ?", (seven_days_ago, session["user_id"]))
+        weekly_sum_row = cursor.fetchone()
+
+        today_date = date.today().strftime("%Y-%m-%d")
+        cursor.execute("SELECT SUM(duration) AS total_daily_duration FROM sessions WHERE s_date = ? AND user_id = ?", (today_date, session["user_id"]))
+        daily_sum_row = cursor.fetchone()
+
+        cursor.execute("SELECT SUM(duration) AS total_duration FROM sessions WHERE user_id = ?", (session["user_id"],))
+        sum_row = cursor.fetchone()
+
+        total_duration = round(sum_row["total_duration"] / 60, 1) if sum_row["total_duration"] else 0
+        total_daily_duration = round(daily_sum_row["total_daily_duration"] / 60, 1) if daily_sum_row["total_daily_duration"] else 0
+        total_weekly_duration = round(weekly_sum_row["weekly_total_duration"])
+
+        cursor.execute("SELECT daily_goal, weekly_goal FROM study_goal WHERE user_id = ?", (session["user_id"],))
+        goal_row = cursor.fetchone()
+
+        if not goal_row:
+            goal_row = [4, 25]
+
+        
+
+    return render_template("analytics.html", current_streak=current_streak, total_weekly_duration=total_weekly_duration, total_daily_duration=total_daily_duration, total_duration=total_duration)
 
 @app.route("/add", methods=["POST"])
 @login_required
@@ -206,10 +232,10 @@ def add_session():
 
     # if session_duration == "":
 
-    if session_date == "":
+    if not session_date:
         session_date = date.today().isoformat()
 
-    if session_time == "":
+    if not session_time:
         now = datetime.now()
         session_time = now.strftime("%H:%M")
 
