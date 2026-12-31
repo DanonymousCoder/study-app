@@ -218,6 +218,24 @@ def analytics_page():
         cursor.execute("SELECT COUNT(DISTINCT title) from sessions WHERE user_id = ? AND s_date >= ?", (session["user_id"], seven_days_ago))
         num_session_rows = cursor.fetchone()[0]
 
+        cursor.execute("SELECT title, SUM(duration) FROM sessions WHERE user_id = ? AND s_date >= ? GROUP BY title ORDER BY SUM(duration) DESC", (session["user_id"], seven_days_ago))
+        courses_row = cursor.fetchall()
+
+        highest = courses_row[0][1] if courses_row else 0
+        extra = highest + 10 if highest else 0
+
+        coursesList = []
+
+        colours = ["#8B5CF6", "#06B6D4", "#7C8DB5"]
+
+        for i, (course_title, course_duration) in enumerate(courses_row):
+            coursesList.append({
+                "name": course_title,
+                "duration": course_duration,
+                "percent": round(course_duration / highest * 100) if highest else 0,
+                "colour": colours[ i % len(colours)]
+            })
+
         if not goal_row:
             goal_row = [4, 25]
 
@@ -231,7 +249,7 @@ def analytics_page():
 
         week_label = weekStart.strftime("%b %-d, %Y") + " - " + today.strftime("%b %-d, %Y")
 
-    return render_template("analytics.html", current_streak=current_streak, total_weekly_duration=total_weekly_duration, total_daily_duration=total_daily_duration, total_duration=total_duration, daily_goal_num=daily_goal_num, weekly_goal_num=weekly_goal_num, num_session_rows=num_session_rows, weekly_percent=weekly_percent, week_label=week_label)
+    return render_template("analytics.html", current_streak=current_streak, total_weekly_duration=total_weekly_duration, total_daily_duration=total_daily_duration, total_duration=total_duration, daily_goal_num=daily_goal_num, weekly_goal_num=weekly_goal_num, num_session_rows=num_session_rows, weekly_percent=weekly_percent, week_label=week_label, coursesList=coursesList, extra=extra)
 
 @app.route("/add", methods=["POST"])
 @login_required

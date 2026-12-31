@@ -61,36 +61,20 @@
                 </div>
 
                 <div class="body">
+                    {% for course in coursesList %}
                     <div class="bar-container">
                         <div class="bar-label">
-                            <p>Computer Systems</p>
-                            <p>10.5 hrs</p>
+                            <p class="title">{{course.name}}</p>
+                            <p>{{course.duration}} hrs</p>
                         </div>
 
                         <div class="progress-bar">
-                            <div class="progress-bar-filler"></div>
+                            <div class="progress-bar-filler" style="--width-value: {{course.percent}};"></div>
                         </div>
                     </div>
-                    <div class="bar-container">
-                        <div class="bar-label">
-                            <p>Mathematics</p>
-                            <p>6.5 hrs</p>
-                        </div>
-
-                        <div class="progress-bar">
-                            <div class="progress-bar-filler"></div>
-                        </div>
-                    </div>
-                    <div class="bar-container">
-                        <div class="bar-label">
-                            <p>Signal Processing</p>
-                            <p>10.5 hrs</p>
-                        </div>
-
-                        <div class="progress-bar">
-                            <div class="progress-bar-filler"></div>
-                        </div>
-                    </div>
+                    {% else %}
+                    <p>No sessions logged this week</p>
+                    {% endfor %}
                 </div>
             </div>
             <div class="weekly-goal">

@@ -1216,6 +1216,9 @@ body:has(.auth-page) {
     background-color: #FFFFFF;
     padding: 2em;
     border-radius: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
 }
 
 .analytics-cards-2 .by-course .top {
@@ -1234,6 +1237,48 @@ body:has(.auth-page) {
     padding: 1em 1.5em;
     border-radius: 8px;
     border: 2px solid #E3E8EF;
+}
+
+.analytics-cards-2 .by-course .body {
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+    margin-top: 2em;
+}
+
+.analytics-page .bar-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+.analytics-page .bar-container .bar-label {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+}
+
+.analytics-page .bar-container .progress-bar {
+    background-color: #F7F8FC;
+    height: 8px;
+    border-radius: 3px;
+}
+
+.analytics-page .bar-container .progress-bar-filler {
+    background-color: #8B5CF6;
+    height: 100%;
+    width: calc(var(--width-value) * 1%);
+    border-radius: 3px;
+}
+
+.bar-container p.title {
+    color: #172033;
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.bar-container p {
+    color: #8B5CF6;
 }
 
 .analytics-cards-2 .weekly-goal {
