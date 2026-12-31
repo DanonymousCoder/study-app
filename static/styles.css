@@ -225,7 +225,7 @@ nav .user p {
     padding: 2em;
     display: flex;
     flex-direction: column;
-    gap: .5em;
+    gap: 2em;
     border-radius: 13px;
 }
 
@@ -290,6 +290,18 @@ nav .user p {
     text-align: right;
 }
 
+.study-analysis .daily-goal .progress-bar {
+    background-color: #EDEEF5;
+    height: 8px;
+    border-radius: 3px;
+}
+
+.study-analysis .daily-goal .progress-bar-filler {
+    background-color: #8B5CF6;
+    height: 100%;
+    width: calc(var(--daily-width-value) * 1%);
+}
+
 .weekly-goal {
     background-color: #FFFFFF;
     border: 1px solid #E3E8EF;
@@ -329,6 +341,19 @@ nav .user p {
     text-align: right;
 }
 
+.study-analysis .weekly-goal .progress-bar {
+    background-color: #EDEEF5;
+    border-radius: 3px;
+    height: 8px;
+}
+
+.study-analysis .weekly-goal .progress-bar-filler {
+    background-color: #06B6D4;
+    border-radius: 3px;
+    height: 100%;
+    width: calc(var(--weekly-width-value) * 1%);
+}
+
 .charts {
     display: grid;
     grid-template-columns: 1.5fr 1fr;
@@ -344,13 +369,13 @@ nav .user p {
 
 .charts .chart-top p {
     color: #64748B;
-    font-size: .67rem;
+    font-size: 1rem;
 }
 
 .charts .chart-top .head {
     color: #172033;
     font-weight: 600;
-    font-size: .815rem;
+    font-size: 1.5rem;
 }
 
 .charts .chart-top .left {
@@ -649,7 +674,7 @@ body:has(.auth-page) {
 }
 
 .auth-page .right .google a {
-    border: 1px solid #DCE2EA;
+    border: 2px solid #DCE2EA;
     color: #172033;
     border-radius: 10px;
     width: 100%;
@@ -699,7 +724,7 @@ body:has(.auth-page) {
     padding: 2em 1.5em;
     border-radius: 12px;
     outline: none;
-    border: 1px solid #DCE2EA;
+    border: 2px solid #DCE2EA;
 }
 
 .auth-page .right .action-items-1 {
@@ -910,7 +935,7 @@ body:has(.auth-page) {
 
 .pomodoro .type li {
     background-color: #FFFFFF;
-    border: 1px solid #E3E8EF;
+    border: 2px solid #E3E8EF;
     color: #172033;
     font-weight: 600;
     font-size: 1rem;
@@ -1033,7 +1058,7 @@ body:has(.auth-page) {
     width: 100%;
     padding: 1em;
     border-radius: 8px;
-    border: 1px solid #E3E8EF;
+    border: 2px solid #E3E8EF;
     color: #172033;
 }
 
@@ -1134,6 +1159,8 @@ body:has(.auth-page) {
     font-size: 1rem;
     border: 1px solid #DCE2EA;
     border-radius: 8px;
+    display: flex;
+    align-items: center;
     padding: 1em 2em;
 }
 
@@ -1176,13 +1203,13 @@ body:has(.auth-page) {
 
 .analytics-cards-2 .top .head {
     color: #172033;
-    font-size: 1rem;
+    font-size: 1.5rem;
     font-weight: 600;
 }
 
 .analytics-cards-2 .top .sub {
     color: #64748B;
-    font-size: .75rem;
+    font-size: 1rem;
 }
 
 .analytics-cards-2 .by-course {
@@ -1194,6 +1221,19 @@ body:has(.auth-page) {
 .analytics-cards-2 .by-course .top {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+}
+
+.analytics-cards-2 .by-course .top .left {
+    display: flex;
+    flex-direction: column;
+    gap: .5em;
+}
+
+.analytics-cards-2 .by-course .top select {
+    padding: 1em 1.5em;
+    border-radius: 8px;
+    border: 2px solid #E3E8EF;
 }
 
 .analytics-cards-2 .weekly-goal {

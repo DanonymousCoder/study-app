@@ -58,7 +58,7 @@ def home():
         cursor.execute("SELECT SUM(duration) AS daily_total_duration FROM sessions WHERE s_date = ? AND user_id = ?", (today_date, user_id))
         daily_sum_row= cursor.fetchone()
 
-        seven_days_ago = (date.today() - timedelta(days=7)).strftime("%Y-%m-%d")
+        seven_days_ago = (date.today() - timedelta(days=6)).strftime("%Y-%m-%d")
         cursor.execute("SELECT SUM(duration) AS weekly_total_duration FROM sessions WHERE s_date >= ? AND user_id = ?", (seven_days_ago, user_id))
         weekly_sum_row = cursor.fetchone()
 
@@ -197,12 +197,12 @@ def analytics_page():
         connection.row_factory = sqlite3.Row
         cursor = connection.cursor()
 
-        seven_days_ago = (date.today() - timedelta(days=7)).strftime("%Y-%m-%d")
-        cursor.execute("SELECT SUM(duration) AS weekly_total_duration FROM sessions WHERE s_date = ? AND user_id = ?", (seven_days_ago, session["user_id"]))
+        seven_days_ago = (date.today() - timedelta(days=6)).strftime("%Y-%m-%d")
+        cursor.execute("SELECT SUM(duration) AS weekly_total_duration FROM sessions WHERE s_date >= ? AND user_id = ?", (seven_days_ago, session["user_id"]))
         weekly_sum_row = cursor.fetchone()
 
         today_date = date.today().strftime("%Y-%m-%d")
-        cursor.execute("SELECT SUM(duration) AS total_daily_duration FROM sessions WHERE s_date = ? AND user_id = ?", (today_date, session["user_id"]))
+        cursor.execute("SELECT SUM(duration) AS total_daily_duration FROM sessions WHERE s_date >= ? AND user_id = ?", (today_date, session["user_id"]))
         daily_sum_row = cursor.fetchone()
 
         cursor.execute("SELECT SUM(duration) AS total_duration FROM sessions WHERE user_id = ?", (session["user_id"],))
@@ -224,7 +224,14 @@ def analytics_page():
         daily_goal_num =    goal_row[0]
         weekly_goal_num = goal_row[1]
 
-    return render_template("analytics.html", current_streak=current_streak, total_weekly_duration=total_weekly_duration, total_daily_duration=total_daily_duration, total_duration=total_duration, daily_goal_num=daily_goal_num, weekly_goal_num=weekly_goal_num, num_session_rows=num_session_rows)
+        weekly_percent = (total_weekly_duration / weekly_goal_num) * 100
+
+        today = date.today()
+        weekStart = date.today() - timedelta(days=6)
+
+        week_label = weekStart.strftime("%b %-d, %Y") + " - " + today.strftime("%b %-d, %Y")
+
+    return render_template("analytics.html", current_streak=current_streak, total_weekly_duration=total_weekly_duration, total_daily_duration=total_daily_duration, total_duration=total_duration, daily_goal_num=daily_goal_num, weekly_goal_num=weekly_goal_num, num_session_rows=num_session_rows, weekly_percent=weekly_percent, week_label=week_label)
 
 @app.route("/add", methods=["POST"])
 @login_required
