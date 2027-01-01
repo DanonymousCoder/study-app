@@ -188,7 +188,7 @@ def pomodoro_page():
 
     return render_template("pomodoro.html", current_streak=current_streak)
 
-@app.route("/analytics", methods=["GET"])
+@app.route("/analytics", methods=["GET", "POST"])
 @login_required
 def analytics_page():
     current_streak = get_streak(session["user_id"])
@@ -208,9 +208,11 @@ def analytics_page():
         cursor.execute("SELECT SUM(duration) AS total_duration FROM sessions WHERE user_id = ?", (session["user_id"],))
         sum_row = cursor.fetchone()
 
+
         total_duration = round(sum_row["total_duration"] / 60, 1) if sum_row["total_duration"] else 0
         total_daily_duration = round(daily_sum_row["total_daily_duration"] / 60, 1) if daily_sum_row["total_daily_duration"] else 0
         total_weekly_duration = round(weekly_sum_row["weekly_total_duration"] / 60, 1) if weekly_sum_row["weekly_total_duration"] else 0
+        total_weekly_minutes = weekly_sum_row["weekly_total_duration"] if weekly_sum_row["weekly_total_duration"] else 0
 
         cursor.execute("SELECT daily_goal, weekly_goal FROM study_goal WHERE user_id = ?", (session["user_id"],))
         goal_row = cursor.fetchone()
@@ -218,8 +220,12 @@ def analytics_page():
         cursor.execute("SELECT COUNT(DISTINCT title) from sessions WHERE user_id = ? AND s_date >= ?", (session["user_id"], seven_days_ago))
         num_session_rows = cursor.fetchone()[0]
 
-        cursor.execute("SELECT title, SUM(duration) FROM sessions WHERE user_id = ? AND s_date >= ? GROUP BY title ORDER BY SUM(duration) DESC", (session["user_id"], seven_days_ago))
-        courses_row = cursor.fetchall()
+        if request.method == "POST":
+            cursor.execute("SELECT title, SUM(duration) FROM sessions WHERE user_id = ? AND s_date >= ? GROUP BY title ORDER BY SUM(duration) DESC", (session["user_id"], today_date))
+            courses_row = cursor.fetchall()
+        else:
+            cursor.execute("SELECT title, SUM(duration) FROM sessions WHERE user_id = ? AND s_date >= ? GROUP BY title ORDER BY SUM(duration) DESC", (session["user_id"], seven_days_ago))
+            courses_row = cursor.fetchall()
 
         highest = courses_row[0][1] if courses_row else 0
 
@@ -232,7 +238,8 @@ def analytics_page():
                 "name": course_title,
                 "duration": course_duration,
                 "percent": round(course_duration / highest * 100) if highest else 0,
-                "colour": colours[ i % len(colours)]
+                "colour": colours[ i % len(colours)],
+                "share": round(course_duration / total_weekly_minutes * 100)
             })
 
         if not goal_row:

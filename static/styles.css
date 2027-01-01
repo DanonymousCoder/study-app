@@ -1357,7 +1357,7 @@ body:has(.auth-page) {
 .analytics-footer {
     display: flex;
     flex-direction: column;
-    gap: 2em;
+    gap: .15em;
     padding: 2em;
 }
 
@@ -1365,7 +1365,10 @@ body:has(.auth-page) {
     display: flex;
     flex-direction: column;
     gap: .5em;
-    padding: 0 2em;
+    padding: 2em;
+    background-color: #FFFFFF;
+    border-top-right-radius: 14px;
+    border-top-left-radius: 14px;
 }
 
 .analytics-footer .table-head .head {
@@ -1379,6 +1382,24 @@ body:has(.auth-page) {
     font-size: 1rem;
 }
 
-.analytics-footer table .title {
+.analytics-page .analytics-footer table {
+    background-color: #FFFFFF;
+    border-radius: 0;
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+}
+
+.analytics-footer table .title p {
     color: var(--colour);
+}
+
+.analytics-footer table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: .25em;
+}
+
+.analytics-footer table tr {
+    display: grid;
+    grid-template-columns: 5fr 1fr 1fr;
 }

@@ -54,10 +54,16 @@
                         <p class="sub">Hours logged per course this week</p>
                     </div>
 
-                    <select name="for-duraton" id="for-duration">
-                        <option value="7">This week</option>
-                        <option value="1">Today</option>
-                    </select>
+                    <form action="{{url_for('analytics_page')}}" method="POST">
+                        <select name="for-duraton" id="for-duration">
+                            <button type="submit">
+                                <option value="7">This week</option>
+                            </button>
+                            <button type="submit">
+                                <option value="1">Today</option>
+                            </button>
+                        </select>
+                    </form>
                 </div>
 
                 <div class="body">
@@ -109,11 +115,15 @@
             </div>
             <table>
                 <tbody>
+                    {% for course in coursesList %}
                     <tr>
-                        <td class="title" style="--colour: {{course.colour}}">Computer Systems</td>
-                        <td class="duration">10.5 hrs</td>
-                        <td class="percent">49%</td>
+                        <td class="title" style="--colour: {{course.colour}}">
+                            <p>{{course.name}}</p>
+                        </td>
+                        <td class="duration">{{course.duration}} hrs</td>
+                        <td class="percent">{{course.share}}%</td>
                     </tr>
+                    {% endfor %}
                 </tbody>
             </table>
         </div>
