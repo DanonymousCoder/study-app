@@ -65,7 +65,7 @@
                     <div class="bar-container" style=" --colour: {{course.colour}}">
                         <div class="bar-label">
                             <p class="title">{{course.name}}</p>
-                            <p>{{course.duration}} hrs</p>
+                            <p>{{(course.duration / 60) |round(1)}} hrs</p>
                         </div>
 
                         <div class="progress-bar">
@@ -80,35 +80,39 @@
             <div class="weekly-goal">
                 <div class="top">
                     <p class="head">Weekly goal</p>
-                    <p class="sub">Your progress toward 25 study hours</p>
+                    <p class="sub">Your progress toward {{weekly_goal_num}} study hours</p>
                 </div>
 
-                <p class="main-text">{{total_weekly_duration}} / {{ weekly_goal_num }} hrs</p>
-                <p class="percent">{{ weekly_percent }}%</p>
+                <div class="main">
+                    <div>
+                        <p class="main-text">{{total_weekly_duration}} / {{ weekly_goal_num }} hrs</p>
+                    </div>
+                    <div>
+                        <p class="percent">{{ weekly_percent }}%</p>
+                    </div>
+                </div>
                 <div class="progress-bar">
-                    <div class="progress-bar-filler" style="--width-value: {{weekly_percent}};"></div>
+                    <div class="progress-bar-filler" style="--width-value: {{weekly_bar}};"></div>
                 </div>
 
-                <p>{{weekly_goal_num - total_weekly_duration}} hours to go</p>
-                <p>You’ve logged {{ total_weekly_duration }} hours so far this week.</p>
+                <div class="bottom">
+                    <p class="bold">{{hours_to_go}} hours to go</p>
+                    <p>You’ve logged {{ total_weekly_duration }} hours so far this week.</p>
+                </div>
             </div>
         </div>
 
         <div class="analytics-footer">
+            <div class="table-head">
+                <p class="head">Course breakdown</p>
+                <p class="sub">Each course’s share of your total study time</p>
+            </div>
             <table>
-                <thead>
-                    <tr>
-                        <th class="head">Course breakdown</th>
-                    </tr>
-                    <tr>
-                        <th class="sub">Each course’s share of your total study time</th>
-                    </tr>
-                </thead>
                 <tbody>
                     <tr>
-                        <td>Computer Systems</td>
-                        <td>10.5 hrs</td>
-                        <td>49%</td>
+                        <td class="title" style="--colour: {{course.colour}}">Computer Systems</td>
+                        <td class="duration">10.5 hrs</td>
+                        <td class="percent">49%</td>
                     </tr>
                 </tbody>
             </table>

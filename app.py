@@ -222,7 +222,6 @@ def analytics_page():
         courses_row = cursor.fetchall()
 
         highest = courses_row[0][1] if courses_row else 0
-        extra = highest + 10 if highest else 0
 
         coursesList = []
 
@@ -242,14 +241,17 @@ def analytics_page():
         daily_goal_num =    goal_row[0]
         weekly_goal_num = goal_row[1]
 
-        weekly_percent = (total_weekly_duration / weekly_goal_num) * 100
+        weekly_percent = round((total_weekly_duration / weekly_goal_num) * 100) if weekly_goal_num else 0
+        weekly_bar = min(weekly_percent, 100)
 
         today = date.today()
         weekStart = date.today() - timedelta(days=6)
 
         week_label = weekStart.strftime("%b %-d, %Y") + " - " + today.strftime("%b %-d, %Y")
 
-    return render_template("analytics.html", current_streak=current_streak, total_weekly_duration=total_weekly_duration, total_daily_duration=total_daily_duration, total_duration=total_duration, daily_goal_num=daily_goal_num, weekly_goal_num=weekly_goal_num, num_session_rows=num_session_rows, weekly_percent=weekly_percent, week_label=week_label, coursesList=coursesList, extra=extra)
+        hours_to_go = max(0, round(weekly_goal_num - total_weekly_duration, 1))
+
+    return render_template("analytics.html", current_streak=current_streak, total_weekly_duration=total_weekly_duration, total_daily_duration=total_daily_duration, total_duration=total_duration, daily_goal_num=daily_goal_num, weekly_goal_num=weekly_goal_num, num_session_rows=num_session_rows, weekly_percent=weekly_percent, weekly_bar=weekly_bar, week_label=week_label, coursesList=coursesList, hours_to_go=hours_to_go)
 
 @app.route("/add", methods=["POST"])
 @login_required
